@@ -1,0 +1,5 @@
+{
+  "carbon": { "url": "https://react.carbondesignsystem.com", "holdout": false },
+  "primer": { "url": "https://primer.style/react/storybook", "holdout": false },
+  "fluent": { "url": "https://storybooks.fluentui.dev/react", "holdout": true }
+}

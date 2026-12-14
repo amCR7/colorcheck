@@ -31,7 +31,8 @@ export interface StatesAnalysis {
 }
 
 const DEGENERATE_MESSAGE: Record<string, string> = {
-  empty: 'A y B son idénticos a nivel de píxel: no hay cambio que evaluar.',
+  empty:
+    'A y B son idénticos a nivel de píxel: no hay cambio que evaluar. Comprueba que la historia usa el arg que se está variando.',
   'too-few-pixels': 'El cambio afecta a muy pocos píxeles: no es fiable evaluarlo.',
   'too-large': 'El cambio cubre casi toda la captura: la máscara no es fiable.',
 };

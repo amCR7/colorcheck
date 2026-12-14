@@ -108,5 +108,13 @@
   "Link · good · p, a": {
     "verdict": "NO_CONCLUYENTE",
     "why": "Selector ambiguo."
+  },
+  "Switch (::after) · on: false vs true": {
+    "verdict": "PASA",
+    "why": "La bolita cambia de posición."
+  },
+  "OpacityIcon · error: false vs true": {
+    "verdict": "PASA",
+    "why": "Aparece un icono por opacidad."
   }
 }

@@ -1,7 +1,7 @@
 import { analyzeContext } from '../analysis/context.ts';
 import { decodePng } from '../analysis/png.ts';
 import { analyzeStates } from '../analysis/states.ts';
-import { Capturer, DEFAULT_ROOT } from '../capture/capture.ts';
+import { Capturer, DEFAULT_ROOT, type CapturerOptions } from '../capture/capture.ts';
 import { fetchStories, normalizeBaseUrl, storyUrl, suggestIds } from '../capture/storybook.ts';
 import type { Capture } from '../capture/types.ts';
 import { expandPairs } from '../config/expand.ts';
@@ -22,6 +22,8 @@ export interface RunOptions {
 export interface Collected {
   results: PairResult[];
   artifacts: Map<string, Artifacts>;
+  /** Capturas A/B de cada par de estados. */
+  captures: Map<string, { a: Capture; b: Capture }>;
   base: string;
 }
 
@@ -30,7 +32,7 @@ export async function collectStorybook(
   url: string,
   config: Config,
   onProgress: (name: string) => void = () => {},
-  perturbation: { deviceScaleFactor?: number } = {},
+  capturerOptions: Omit<CapturerOptions, 'viewport'> = {},
 ): Promise<Collected> {
   const base = normalizeBaseUrl(url);
   const specs = expandPairs(config);
@@ -64,7 +66,7 @@ export async function collectStorybook(
 
   for (const c of config.context) storyUrl(base, c.story, c.args);
 
-  const capturer = await Capturer.launch({ viewport: config.viewport, ...perturbation });
+  const capturer = await Capturer.launch({ viewport: config.viewport, ...capturerOptions });
   const cache = new Map<string, Promise<Capture>>();
   const grab = (story: string, args: Record<string, string | number | boolean>, root: string) => {
     const url = storyUrl(base, story, args);
@@ -79,6 +81,7 @@ export async function collectStorybook(
 
   const results: PairResult[] = [];
   const artifacts = new Map<string, Artifacts>();
+  const captures = new Map<string, { a: Capture; b: Capture }>();
   try {
     for (const spec of specs) {
       const root = spec.root ?? DEFAULT_ROOT;
@@ -93,6 +96,7 @@ export async function collectStorybook(
           simulations: config.simulations as CvdType[],
         });
         results.push(result);
+        captures.set(spec.id, { a, b });
         if (art) artifacts.set(spec.id, { kind: 'states', ...art });
       } catch (e) {
         if (!(e instanceof ColorcheckError)) throw e;
@@ -155,7 +159,7 @@ export async function collectStorybook(
     await capturer.close();
   }
 
-  return { results, artifacts, base };
+  return { results, artifacts, captures, base };
 }
 
 export async function runStorybook(opts: RunOptions): Promise<number> {

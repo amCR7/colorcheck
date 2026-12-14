@@ -5,3 +5,4 @@ coverage
 *.log
 fixtures/storybook-static
 colorcheck-report
+corpus/runs

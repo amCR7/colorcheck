@@ -1,6 +1,6 @@
 # PLAN: colorcheck
 
-Estado: plan aprobado con cambios (2026-12-14). Fases 1 y 2 completadas; 3, 4a y 5 funcionales con criterios pendientes (ver abajo). 4b completada. Pendientes: 4c (corpus), 6 (Action).
+Estado: plan aprobado con cambios (2026-12-14). Fases 1 y 2 completadas; 3, 4a y 5 funcionales con criterios pendientes (ver abajo). 4b completada; 4c con herramientas listas, pendiente de etiquetado. Pendiente: 6 (Action).
 Marcar fases completadas y registrar decisiones en la sección "Registro de decisiones".
 
 ## 1. Arquitectura
@@ -109,7 +109,8 @@ Cada fase termina con tests en verde, resumen, desviaciones y commit propuesto. 
   - selector ambiguo o inexistente → NO CONCLUYENTE.
 - Aceptación: `pnpm test:integration` pasa con todos; informe indica subcomprobación fallida.
 
-### Fase 4c: corpus público y medición de precisión/recall
+### Fase 4c: corpus público y medición de precisión/recall [HERRAMIENTAS LISTAS; falta etiquetado manual]
+- **Pendiente: revisión del usuario y métricas. Fluent tiene 9 componentes (previstos 10-15).**
 - Entregables: `corpus/*.config.ts`, formato de etiquetas, scripts de revisión, informe de precisión y recall, `docs/corpus-review.md`.
 - Aceptación: `pnpm corpus:run` genera informe por sistema; `pnpm label:validate` valida los archivos de etiquetas; `pnpm corpus:metrics` calcula precisión, recall estimado e intervalos; todo reproducible con la misma semilla.
 
@@ -250,3 +251,8 @@ Ninguna bloqueante. Supuesto a confirmar: el usuario es quien revisa y etiqueta 
 - 2026-12-14 (fase 4b): config `context: [{story, args, target, context}]` (lista propia) en lugar del `compare.mode` del esbozo. Color computado convertido a sRGB con canvas; fondo efectivo compuesto. Fondo con imagen, opacidad o distinto entre objetivo y contexto: NO CONCLUYENTE.
 - 2026-12-14 (fase 4b): una línea, borde u outline totalmente transparente no cuenta como señal; hacerse visible en :hover/:focus sí.
 - 2026-12-14 (fase 4b): exigir señal en hover/focus con contraste ≥ 3:1 es más estricto que una lectura literal de WCAG 1.4.1 (G183 es una técnica suficiente). Decisión del usuario; documentado en `docs/g183.md`.
+- 2026-12-14 (fase 4c): el snapshot incluye forma de `::before`/`::after`, `transform` y opacidad 0, para no marcar FALLA cambios de forma (fixtures `Switch`, `OpacityIcon`).
+- 2026-12-14 (fase 4c): configs del corpus en JSON (no `.ts`). Límite de cortesía: concurrencia 1 y una carga de historia cada 500 ms como máximo (cada historia descarga varios recursos). User-Agent con sufijo `colorcheck`.
+- 2026-12-14 (fase 4c): la hoja de revisión es ciega para todos los pares, no solo para PASA.
+- 2026-12-14 (fase 4c): excluidos componentes cuyas historias ignoran `args` (ver `docs/corpus-review.md`). Ningún umbral ni regla se ha cambiado mirando Fluent.
+- 2026-12-14 (fase 4c): en Primer, TextInput, Textarea y Select con validación error/success pasan solo por `aria-invalid`. Pendiente de decisión (¿NO CONCLUYENTE en lugar de PASA?).

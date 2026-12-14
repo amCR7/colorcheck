@@ -21,6 +21,10 @@ export interface CapturerOptions {
   timeoutMs?: number;
   /** Perturbación para calibración; por defecto 1. */
   deviceScaleFactor?: number;
+  /** Cortesía con servidores ajenos: intervalo mínimo entre cargas de historias. */
+  minIntervalMs?: number;
+  /** Texto que se añade al User-Agent. */
+  userAgentSuffix?: string;
 }
 
 export class Capturer {
@@ -28,6 +32,8 @@ export class Capturer {
   private readonly context: BrowserContext;
   private readonly timeoutMs: number;
   private readonly dpr: number;
+  private minIntervalMs = 0;
+  private lastLoad = 0;
 
   private constructor(browser: Browser, context: BrowserContext, timeoutMs: number, dpr: number) {
     this.dpr = dpr;
@@ -49,7 +55,14 @@ export class Capturer {
           'la imagen oficial de Playwright (`pnpm docker:run`).',
       );
     }
+    let userAgent: string | undefined;
+    if (opts.userAgentSuffix) {
+      const probe = await browser.newPage();
+      userAgent = `${(await probe.evaluate('navigator.userAgent')) as string} ${opts.userAgentSuffix}`;
+      await probe.close();
+    }
     const context = await browser.newContext({
+      userAgent,
       viewport: opts.viewport,
       deviceScaleFactor: opts.deviceScaleFactor ?? 1,
       colorScheme: 'light',
@@ -57,10 +70,20 @@ export class Capturer {
       locale: 'en-US',
       timezoneId: 'UTC',
     });
-    return new Capturer(browser, context, opts.timeoutMs ?? 30_000, opts.deviceScaleFactor ?? 1);
+    const capturer = new Capturer(
+      browser,
+      context,
+      opts.timeoutMs ?? 30_000,
+      opts.deviceScaleFactor ?? 1,
+    );
+    capturer.minIntervalMs = opts.minIntervalMs ?? 0;
+    return capturer;
   }
 
   private async open(page: Page, storyId: string, url: string, root: string): Promise<Locator> {
+    const wait = this.lastLoad + this.minIntervalMs - Date.now();
+    if (wait > 0) await page.waitForTimeout(wait);
+    this.lastLoad = Date.now();
     const res = await page.goto(url, { waitUntil: 'load' });
     if (!res || !res.ok()) {
       throw new ColorcheckError(

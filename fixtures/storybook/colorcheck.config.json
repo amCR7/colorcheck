@@ -95,6 +95,18 @@
       "story": "fixtures-swatches--default",
       "prop": "color",
       "values": ["navy", "yellow"]
+    },
+    {
+      "name": "Switch (::after)",
+      "story": "fixtures-switch--default",
+      "prop": "on",
+      "values": [false, true]
+    },
+    {
+      "name": "OpacityIcon",
+      "story": "fixtures-opacityicon--default",
+      "prop": "error",
+      "values": [false, true]
     }
   ],
   "context": [

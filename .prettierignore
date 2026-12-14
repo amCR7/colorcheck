@@ -8,3 +8,5 @@ PLAN.md
 fixtures/storybook-static
 colorcheck-report
 docs/calibration.md
+corpus/runs
+corpus/metrics.md

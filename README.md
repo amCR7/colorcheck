@@ -105,6 +105,10 @@ Ver `docs/g183.md`.
 Limitaciones conocidas: una diferencia solo en `aria-*` cuenta como señal secundaria aunque no sea visual;
 Machado a severidad 1.0 es poco fiable en tritanopía; `:hover`/`:focus` solo se comprueban en `context`, no en los pares de estados.
 
+## Corpus público
+
+Para medir precisión y recall contra Carbon, Primer y Fluent UI: `docs/corpus-review.md`.
+
 ## Desarrollo
 
 Ver la sección «Comandos» de `CLAUDE.md` y el plan en `PLAN.md`.

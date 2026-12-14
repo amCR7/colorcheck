@@ -21,7 +21,11 @@
     "docker:run": "bash scripts/docker.sh",
     "demo": "pnpm fixtures:build && bash scripts/docker.sh node scripts/demo.ts",
     "test:integration": "pnpm check:playwright-version && pnpm fixtures:build && bash scripts/docker.sh node_modules/.bin/vitest run -c vitest.integration.config.ts",
-    "calibrate": "pnpm fixtures:build && bash scripts/docker.sh node scripts/calibrate.ts"
+    "calibrate": "pnpm fixtures:build && bash scripts/docker.sh node scripts/calibrate.ts",
+    "corpus:run": "bash scripts/docker.sh node scripts/corpus-run.ts",
+    "corpus:review-sheet": "node scripts/corpus-sheet.ts",
+    "label:validate": "node scripts/label-validate.ts",
+    "corpus:metrics": "node scripts/corpus-metrics.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

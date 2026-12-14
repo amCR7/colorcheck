@@ -37,6 +37,8 @@ Generado por `pnpm calibrate` (Docker, imagen de Playwright fijada). No editar a
 | Swatches · color: blue vs violet | dudoso | 11.1 | 11.1 | 32.3 | NO_CONCLUYENTE | borderline |
 | Swatches · color: turquoise vs gray | dudoso | 6.2 | 6.2 | 23.5 | FALLA | color-only-indistinguishable |
 | Swatches · color: navy vs yellow | PASA | 60.5 | 60.5 | 79.2 | PASA | color-only-distinguishable |
+| Switch (::after) · on: false vs true | PASA | — | — | — | PASA | secondary-signal |
+| OpacityIcon · error: false vs true | PASA | — | — | — | PASA | secondary-signal |
 
 ## Comprobaciones
 

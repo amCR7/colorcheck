@@ -1,0 +1,80 @@
+{
+  "components": [
+    {
+      "name": "TextInput invalid",
+      "story": "components-textinput--default",
+      "prop": "invalid",
+      "values": [false, true]
+    },
+    {
+      "name": "TextInput warn",
+      "story": "components-textinput--default",
+      "prop": "warn",
+      "values": [false, true]
+    },
+    {
+      "name": "TextArea invalid",
+      "story": "components-textarea--default",
+      "prop": "invalid",
+      "values": [false, true]
+    },
+    {
+      "name": "Select invalid",
+      "story": "components-select--default",
+      "prop": "invalid",
+      "values": [false, true]
+    },
+    {
+      "name": "Dropdown invalid",
+      "story": "components-dropdown--default",
+      "prop": "invalid",
+      "values": [false, true]
+    },
+    {
+      "name": "NumberInput invalid",
+      "story": "components-numberinput--default",
+      "prop": "invalid",
+      "values": [false, true]
+    },
+    {
+      "name": "Checkbox invalid",
+      "story": "components-checkbox--default",
+      "prop": "invalid",
+      "values": [false, true]
+    },
+    {
+      "name": "Toggle",
+      "story": "components-toggle--default",
+      "prop": "toggled",
+      "values": [false, true]
+    },
+    {
+      "name": "InlineNotification",
+      "story": "components-notifications-inline--default",
+      "prop": "kind",
+      "values": ["error", "success", "warning", "info"]
+    },
+    {
+      "name": "ToastNotification",
+      "story": "components-notifications-toast--default",
+      "prop": "kind",
+      "values": ["error", "success"]
+    },
+    {
+      "name": "ProgressBar",
+      "story": "components-progressbar--default",
+      "prop": "status",
+      "values": ["active", "finished", "error"]
+    },
+    {
+      "name": "IconButton selected",
+      "story": "components-iconbutton--default",
+      "prop": "isSelected",
+      "values": [false, true],
+      "args": {
+        "kind": "ghost"
+      }
+    }
+  ],
+  "mode": "warn"
+}

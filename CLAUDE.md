@@ -134,4 +134,5 @@ Requieren Node LTS (`nvm use`, ver `.nvmrc`) y pnpm (`corepack enable`).
 - `pnpm demo`: genera `colorcheck-report/` con los fixtures (Docker).
 - `pnpm docker:run <cmd>`: ejecuta cualquier comando dentro de la imagen de Playwright.
 - `pnpm colorcheck run|tokens ...`: CLI desde las fuentes (`node src/cli/main.ts`).
-- `corpus:*` (fase 4c): se añaden más adelante.
+- `pnpm corpus:run [sistema]` (Docker y red), `pnpm corpus:review-sheet`, `pnpm label:validate`,
+  `pnpm corpus:metrics`: corpus público (ver `docs/corpus-review.md`).

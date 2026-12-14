@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respuesta de validación con usuarios daltónicos (una línea por respuesta en *.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "pairId",
+    "participantId",
+    "cvdType",
+    "cvdAssessment",
+    "task",
+    "response",
+    "confidence",
+    "responseTimeMs",
+    "display",
+    "sessionDate",
+    "consentRef"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "pairId": { "type": "string" },
+    "participantId": { "type": "string", "pattern": "^p-[0-9]{3,}$", "description": "Anónimo" },
+    "cvdType": {
+      "enum": [
+        "protan",
+        "deutan",
+        "tritan",
+        "anomalous-protan",
+        "anomalous-deutan",
+        "anomalous-tritan",
+        "unknown"
+      ]
+    },
+    "cvdAssessment": {
+      "type": "object",
+      "required": ["method", "result"],
+      "properties": {
+        "method": { "enum": ["self-report", "anomaloscope", "farnsworth", "ishihara"] },
+        "result": { "type": "string" }
+      }
+    },
+    "task": { "const": "forced-choice-distinguish" },
+    "response": { "enum": ["distinguishable", "not-distinguishable", "unsure"] },
+    "confidence": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "responseTimeMs": { "type": "integer", "minimum": 0 },
+    "display": {
+      "type": "object",
+      "properties": {
+        "device": { "type": "string" },
+        "colorProfile": { "type": "string" },
+        "brightness": { "type": "string" }
+      }
+    },
+    "sessionDate": { "type": "string", "format": "date" },
+    "consentRef": { "type": "string" }
+  }
+}

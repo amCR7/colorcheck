@@ -12,7 +12,7 @@ export const SNAPSHOT_EXPR = String.raw`(function (rootSelector) {
     'outlineWidth', 'outlineStyle', 'outlineOffset',
     'textDecorationLine', 'textDecorationStyle', 'textDecorationThickness',
     'fontWeight', 'fontStyle', 'fontSize', 'fontFamily', 'textTransform', 'letterSpacing',
-    'listStyleType', 'boxShadow', 'backgroundImage', 'objectFit'
+    'listStyleType', 'boxShadow', 'backgroundImage', 'objectFit', 'transform'
   ];
   var KEEP_ATTRS = ['role', 'alt', 'title', 'type', 'disabled', 'checked', 'readonly', 'required',
     'placeholder', 'value', 'href', 'src', 'for', 'name', 'open', 'selected', 'hidden', 'd',
@@ -26,9 +26,16 @@ export const SNAPSHOT_EXPR = String.raw`(function (rootSelector) {
   if (!root) return null;
   var rr = root.getBoundingClientRect();
   function round(n) { return Math.round(n * 100) / 100; }
+  // Contenido y forma de ::before / ::after (un interruptor o una marca suelen dibujarse así).
+  var PSEUDO_PROPS = ['display', 'visibility', 'width', 'height', 'top', 'left', 'transform',
+    'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth', 'borderTopLeftRadius'];
   function pseudoContent(el, which) {
-    var c = getComputedStyle(el, which).content;
-    return c && c !== 'none' && c !== 'normal' ? c : undefined;
+    var cs = getComputedStyle(el, which);
+    var c = cs.content;
+    if (!c || c === 'none' || c === 'normal') return undefined;
+    var shape = PSEUDO_PROPS.map(function (p) { return p + '=' + cs[p]; });
+    shape.push('oculto=' + (cs.opacity === '0'));
+    return c + ' [' + shape.join(';') + ']';
   }
   function walk(el) {
     var cs = getComputedStyle(el);
@@ -46,6 +53,7 @@ export const SNAPSHOT_EXPR = String.raw`(function (rootSelector) {
       var val = cs[p];
       style[p] = (p === 'boxShadow' || p === 'backgroundImage') ? stripColors(val) : val;
     }
+    style.hiddenByOpacity = cs.opacity === '0' ? 'si' : 'no';
     var text = '';
     var kids = [];
     for (var c = el.firstChild; c; c = c.nextSibling) {

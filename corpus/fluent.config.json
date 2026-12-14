@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "name": "Badge",
+      "story": "components-badge-badge--default",
+      "prop": "color",
+      "values": ["success", "danger", "warning", "brand"]
+    },
+    {
+      "name": "CounterBadge",
+      "story": "components-badge-counter-badge--default",
+      "prop": "color",
+      "values": ["brand", "danger", "important"]
+    },
+    {
+      "name": "Field validation",
+      "story": "components-field--default",
+      "prop": "validationState",
+      "values": ["none", "error", "warning", "success"]
+    },
+    {
+      "name": "Button",
+      "story": "components-button-button--default",
+      "prop": "appearance",
+      "values": ["primary", "secondary"]
+    },
+    {
+      "name": "ToggleButton",
+      "story": "components-button-togglebutton--default",
+      "prop": "checked",
+      "values": [false, true]
+    },
+    {
+      "name": "Switch",
+      "story": "components-switch--default",
+      "prop": "checked",
+      "values": [false, true]
+    },
+    {
+      "name": "Tag selected",
+      "story": "components-tag-tag--default",
+      "prop": "selected",
+      "values": [false, true]
+    },
+    {
+      "name": "InteractionTag selected",
+      "story": "components-tag-interactiontag--default",
+      "prop": "selected",
+      "values": [false, true]
+    },
+    {
+      "name": "Link",
+      "story": "components-link--default",
+      "prop": "appearance",
+      "values": ["default", "subtle"]
+    }
+  ],
+  "mode": "warn"
+}

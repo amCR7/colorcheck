@@ -1,0 +1,71 @@
+{
+  "components": [
+    {
+      "name": "Label",
+      "story": "components-label--playground",
+      "prop": "variant",
+      "values": ["success", "danger", "attention", "accent"]
+    },
+    {
+      "name": "CounterLabel",
+      "story": "components-counterlabel--playground",
+      "prop": "variant",
+      "values": ["primary", "secondary"]
+    },
+    {
+      "name": "TextInput validation",
+      "story": "components-textinput--playground",
+      "prop": "validationStatus",
+      "values": ["error", "success"]
+    },
+    {
+      "name": "Textarea validation",
+      "story": "components-textarea--playground",
+      "prop": "validationStatus",
+      "values": ["error", "success"]
+    },
+    {
+      "name": "Select validation",
+      "story": "components-select--playground",
+      "prop": "validationStatus",
+      "values": ["error", "success"]
+    },
+    {
+      "name": "Banner",
+      "story": "components-banner--playground",
+      "prop": "variant",
+      "values": ["critical", "success", "warning", "info"]
+    },
+    {
+      "name": "Button",
+      "story": "components-button--playground",
+      "prop": "variant",
+      "values": ["default", "primary", "danger"]
+    },
+    {
+      "name": "IconButton",
+      "story": "components-iconbutton--playground",
+      "prop": "variant",
+      "values": ["default", "danger"]
+    },
+    {
+      "name": "Radio",
+      "story": "components-radio--playground",
+      "prop": "checked",
+      "values": [false, true]
+    },
+    {
+      "name": "Token selected",
+      "story": "components-token--playground",
+      "prop": "isSelected",
+      "values": [false, true]
+    },
+    {
+      "name": "SegmentedControl selected",
+      "story": "components-segmentedcontrol-segmentedcontrol-button--playground",
+      "prop": "selected",
+      "values": [false, true]
+    }
+  ],
+  "mode": "warn"
+}
