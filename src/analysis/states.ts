@@ -13,7 +13,7 @@ import {
   type Thresholds,
 } from '../core/index.ts';
 import { SUGGESTION, type PairResult } from '../results.ts';
-import { diffSnapshots } from './nonchromatic.ts';
+import { diffSnapshots, isAriaOnlyDiff } from './nonchromatic.ts';
 import { decodePng } from './png.ts';
 
 export interface StatesOptions {
@@ -44,6 +44,14 @@ export function analyzeStates(
   b: Capture,
   o: StatesOptions,
 ): StatesAnalysis {
+  const diffs = diffSnapshots(a.snapshot, b.snapshot);
+  const nonChromatic = diffs.filter((d) => !isAriaOnlyDiff(d));
+  const aria = diffs.filter(isAriaOnlyDiff);
+  const warnings = aria.length
+    ? [
+        `A y B difieren en atributos aria (${[...new Set(aria.map((d) => d.detail.split(/[ :]/)[1]))].join(', ')}): no es una señal visual y no cuenta.`,
+      ]
+    : undefined;
   const base = {
     id,
     kind: 'state-pair' as const,
@@ -55,9 +63,9 @@ export function analyzeStates(
     simulations: {},
     nonChromatic: [],
     inputs: { a: a.url, b: b.url },
+    warnings,
   };
 
-  const nonChromatic = diffSnapshots(a.snapshot, b.snapshot);
   if (nonChromatic.length > 0) {
     const kinds = [...new Set(nonChromatic.map((d) => d.kind))];
     return {

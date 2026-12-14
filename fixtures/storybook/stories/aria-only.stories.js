@@ -1,4 +1,4 @@
-// Borde rojo vs verde; solo cambia aria-invalid (señal accesible, no visual).
+// Borde rojo vs verde; además cambia aria-invalid, que no se ve: no cuenta como señal.
 const COLORS = { ok: '#388e3c', error: '#d32f2f' };
 export default {
   title: 'Fixtures/AriaOnly',

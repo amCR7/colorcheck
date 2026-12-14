@@ -76,7 +76,7 @@ Salida: `report.html` (autocontenido), `report.json` (`schemaVersion: 1`), `summ
 
 Para cada par de estados (A, B):
 
-1. **Señal no cromática** (texto, número/tipo de nodos, iconos/SVG, atributos aria, `border-width/style`,
+1. **Señal no cromática** (texto, número/tipo de nodos, iconos/SVG, `border-width/style`,
    `outline`, `text-decoration`, `font-weight`, geometría): si existe, **PASA** («tiene señal secundaria»).
 2. Si solo cambia el color: máscara de píxeles que cambian (ΔE00 > 1 sin simular); se simula protanopía,
    deuteranopía y tritanopía (Machado et al. 2009, severidad 1.0, RGB lineal) y se calcula el **percentil
@@ -102,7 +102,7 @@ Para enlaces dentro de un párrafo y casos similares, en la configuración:
 
 Ver `docs/g183.md`.
 
-Limitaciones conocidas: una diferencia solo en `aria-*` cuenta como señal secundaria aunque no sea visual;
+Limitaciones conocidas: una diferencia en `aria-*` no cuenta como señal (no es visual);
 Machado a severidad 1.0 es poco fiable en tritanopía; `:hover`/`:focus` solo se comprueban en `context`, no en los pares de estados.
 
 ## Corpus público

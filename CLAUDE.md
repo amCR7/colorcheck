@@ -54,7 +54,8 @@ y claridad del informe sobre cobertura. Un falso positivo es peor que un caso no
 1. Render en el iframe de Storybook: animaciones y transiciones desactivadas, viewport fijo,
    fuentes cargadas. Captura del elemento raíz.
 2. Diferencias NO cromáticas entre A y B:
-   - Texto visible, número/tipo de nodos, iconos/SVG, atributos aria relevantes.
+   - Texto visible, número/tipo de nodos, iconos/SVG.
+   - Una diferencia solo en `aria-*` NO cuenta como señal (no es visual): se evalúan los píxeles.
    - Estilos computados: border-width/style, outline, text-decoration, font-weight,
      bounding boxes.
    Si hay diferencia no cromática relevante → PASA ("tiene señal secundaria").

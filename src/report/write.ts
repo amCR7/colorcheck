@@ -155,7 +155,7 @@ function card(r: PairResult, ctx: ReportContext): string {
         )
         .join(
           '',
-        )}${r.nonChromatic.length > 12 ? `<li>… y ${r.nonChromatic.length - 12} más</li>` : ''}</ul>${r.nonChromatic.every((d) => d.kind === 'attribute' && d.detail.startsWith('atributo aria-')) ? '<p class="note">Solo hay diferencias aria: ayudan a lectores de pantalla, pero no son una señal visual.</p>' : ''}`
+        )}${r.nonChromatic.length > 12 ? `<li>… y ${r.nonChromatic.length - 12} más</li>` : ''}</ul>`
     : '';
   return `<section class="card ${bd.cls}" id="${esc(r.id)}" data-verdict="${r.verdict}">
 <h3><span class="badge ${bd.cls}">${bd.icon} ${bd.text}</span> ${esc(r.name)}</h3>

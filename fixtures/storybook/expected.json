@@ -42,9 +42,9 @@
     "why": "Los ids y data-* aleatorios no son señal; píxeles idénticos."
   },
   "AriaOnly (solo aria-invalid) · status: ok vs error": {
-    "verdict": "PASA",
-    "knownLimitation": true,
-    "why": "Según CLAUDE.md una diferencia aria cuenta como señal secundaria, aunque no sea visual. Por criterio WCAG visual sería FALLA: limitación conocida, un caso no detectado."
+    "verdict": "FALLA",
+    "affected": ["deuteranopia"],
+    "why": "Borde verde vs rojo; aria-invalid no es una señal visual."
   },
   "Swatches · color: red vs orange": {
     "acceptable": ["PASA", "NO_CONCLUYENTE"],

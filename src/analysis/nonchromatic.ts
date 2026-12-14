@@ -80,3 +80,8 @@ export function diffSnapshots(a: SnapshotNode, b: SnapshotNode): NonChromaticDif
   diffNode(a, b, '', out);
   return out;
 }
+
+/** Los atributos `aria-*` ayudan a lectores de pantalla, pero no se ven: no son señal. */
+export function isAriaOnlyDiff(d: NonChromaticDiff): boolean {
+  return d.kind !== 'text' && d.detail.startsWith('atributo aria-');
+}

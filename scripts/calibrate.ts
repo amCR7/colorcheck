@@ -124,10 +124,9 @@ L.push(
 );
 L.push('', '## Limitaciones', '');
 L.push(
-  `- Solo ${failS.length} pares FALLA etiquetados con comparación de píxeles (los dos dan el mismo S, 5,2, por usar el mismo rojo/verde): el intervalo admisible para \`failBelow\` es amplio (${f1(maxFail)} … ${f1(minPass)}) y los valores 10/20 son una elección prudente dentro de él, **no** un óptimo. Los pares \`no-FALLA\` (rojo/naranja) solo cuentan para falsos positivos, no para fijar \`passAtLeast\`. Se revisarán con el corpus público (fase 4c; Fluent UI como conjunto ciego).`,
+  `- Solo ${failS.length} pares FALLA etiquetados con comparación de píxeles (todos dan el mismo S, 5,2, por usar el mismo rojo/verde): el intervalo admisible para \`failBelow\` es amplio (${f1(maxFail)} … ${f1(minPass)}) y los valores 10/20 son una elección prudente dentro de él, **no** un óptimo. Los pares \`no-FALLA\` (rojo/naranja) solo cuentan para falsos positivos, no para fijar \`passAtLeast\`. Se revisarán con el corpus público (fase 4c; Fluent UI como conjunto ciego).`,
   '- Los pares `dudoso` quedan en la franja que cae entre umbrales o cerca de ella; su comportamiento se documenta pero no valida los umbrales.',
   '- Azul vs amarillo: con Machado 2009 a severidad 1.0 la tritanopía no colapsa el par (S ≈ 36); el modelo es conocido por ser menos fiable en tritan.',
-  '- Un cambio solo en aria (`AriaOnly`) cuenta como señal secundaria (CLAUDE.md), aunque no sea visual: caso no detectado conocido.',
   '- No hay pruebas con personas daltónicas; la verdad de referencia es criterio experto.',
   '',
 );

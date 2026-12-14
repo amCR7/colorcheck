@@ -256,3 +256,4 @@ Ninguna bloqueante. Supuesto a confirmar: el usuario es quien revisa y etiqueta 
 - 2026-12-14 (fase 4c): la hoja de revisión es ciega para todos los pares, no solo para PASA.
 - 2026-12-14 (fase 4c): excluidos componentes cuyas historias ignoran `args` (ver `docs/corpus-review.md`). Ningún umbral ni regla se ha cambiado mirando Fluent.
 - 2026-12-14 (fase 4c): en Primer, TextInput, Textarea y Select con validación error/success pasan solo por `aria-invalid`. Pendiente de decisión (¿NO CONCLUYENTE en lugar de PASA?).
+- 2026-12-14: **cambio de regla aprobado por el usuario**: una diferencia solo en `aria-*` ya no da PASA; no es visual. Se evalúan los píxeles (FALLA / PASA / NO CONCLUYENTE) y el informe lo avisa. Sustituye las entradas anteriores sobre `aria-*` (fixture `AriaOnly` pasa a FALLA). `CLAUDE.md` actualizado. Motivado por Primer, no por Fluent.
