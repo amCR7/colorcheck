@@ -88,8 +88,22 @@ Para cada par de estados (A, B):
    muy pocos píxeles) o la diferencia es mínima incluso con visión normal (ΔE00 < `normalFloor`).
    Un falso positivo es peor que un caso no detectado: ante la duda, no se concluye.
 
+## Comparación de contexto (elemento vs texto circundante, técnica G183)
+
+Para enlaces dentro de un párrafo y casos similares, en la configuración:
+
+```json
+{
+  "context": [
+    { "name": "Enlace en párrafo", "story": "link--default", "target": "a", "context": "p" }
+  ]
+}
+```
+
+Ver `docs/g183.md`.
+
 Limitaciones conocidas: una diferencia solo en `aria-*` cuenta como señal secundaria aunque no sea visual;
-Machado a severidad 1.0 es poco fiable en tritanopía; no se cubren `:hover`/`:focus` (técnica G183) todavía.
+Machado a severidad 1.0 es poco fiable en tritanopía; `:hover`/`:focus` solo se comprueban en `context`, no en los pares de estados.
 
 ## Desarrollo
 

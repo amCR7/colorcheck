@@ -1,3 +1,5 @@
+import { analyzeContext } from '../analysis/context.ts';
+import { decodePng } from '../analysis/png.ts';
 import { analyzeStates } from '../analysis/states.ts';
 import { Capturer, DEFAULT_ROOT } from '../capture/capture.ts';
 import { fetchStories, normalizeBaseUrl, storyUrl, suggestIds } from '../capture/storybook.ts';
@@ -32,15 +34,18 @@ export async function collectStorybook(
 ): Promise<Collected> {
   const base = normalizeBaseUrl(url);
   const specs = expandPairs(config);
-  if (specs.length === 0) {
+  if (specs.length === 0 && config.context.length === 0) {
     throw new ColorcheckError(
-      'La configuración no define `components` ni `pairs`: no hay nada que comprobar.',
+      'La configuración no define `components`, `pairs` ni `context`: no hay nada que comprobar.',
     );
   }
   const stories = await fetchStories(base);
-  const missing = [...new Set(specs.flatMap((s) => [s.a.story, s.b.story]))].filter(
-    (id) => !stories.has(id),
-  );
+  const missing = [
+    ...new Set([
+      ...specs.flatMap((s) => [s.a.story, s.b.story]),
+      ...config.context.map((c) => c.story),
+    ]),
+  ].filter((id) => !stories.has(id));
   if (missing.length) {
     const lines = missing.map((id) => {
       const hint = suggestIds(id, stories.keys());
@@ -56,6 +61,8 @@ export async function collectStorybook(
     storyUrl(base, spec.a.story, spec.a.args);
     storyUrl(base, spec.b.story, spec.b.args);
   }
+
+  for (const c of config.context) storyUrl(base, c.story, c.args);
 
   const capturer = await Capturer.launch({ viewport: config.viewport, ...perturbation });
   const cache = new Map<string, Promise<Capture>>();
@@ -86,7 +93,7 @@ export async function collectStorybook(
           simulations: config.simulations as CvdType[],
         });
         results.push(result);
-        if (art) artifacts.set(spec.id, art);
+        if (art) artifacts.set(spec.id, { kind: 'states', ...art });
       } catch (e) {
         if (!(e instanceof ColorcheckError)) throw e;
         results.push({
@@ -106,6 +113,41 @@ export async function collectStorybook(
             a: storyUrl(base, spec.a.story, spec.a.args),
             b: storyUrl(base, spec.b.story, spec.b.args),
           },
+        });
+      }
+    }
+    for (const c of config.context) {
+      const name = c.name ?? `${c.story} · ${c.target} vs ${c.context}`;
+      const id = `context:${c.story}|${c.target}|${c.context}|${JSON.stringify(c.args ?? {})}`;
+      const url = storyUrl(base, c.story, c.args);
+      onProgress(name);
+      try {
+        const shot = await capturer.captureContext(c.story, url, c, c.root ?? DEFAULT_ROOT);
+        results.push(
+          analyzeContext(id, name, shot, c, { simulations: config.simulations as CvdType[] }),
+        );
+        artifacts.set(id, {
+          kind: 'context',
+          rest: decodePng(shot.rest.png),
+          hover: shot.hover ? decodePng(shot.hover.png) : null,
+          focus: shot.focus ? decodePng(shot.focus.png) : null,
+        });
+      } catch (e) {
+        if (!(e instanceof ColorcheckError)) throw e;
+        results.push({
+          id,
+          kind: 'context',
+          name,
+          verdict: 'NO_CONCLUYENTE',
+          reason: 'capture-error',
+          message: e.message,
+          affected: [],
+          borderline: [],
+          statistic: null,
+          normal: null,
+          simulations: {},
+          nonChromatic: [],
+          inputs: { a: `${url} · ${c.target}`, b: `${url} · ${c.context}` },
         });
       }
     }

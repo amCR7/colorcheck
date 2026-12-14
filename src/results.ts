@@ -14,7 +14,7 @@ export interface NonChromaticDiff {
 
 export interface PairResult {
   id: string;
-  kind: 'state-pair' | 'tokens';
+  kind: 'state-pair' | 'tokens' | 'context';
   name: string;
   verdict: Verdict;
   /** Código estable del motivo. */
@@ -30,9 +30,26 @@ export interface PairResult {
   mask?: { count: number; areaFraction: number };
   suggestion?: string;
   inputs: { a: string; b: string };
+  /** Solo comparación de contexto (G183). */
+  checks?: ContextChecks;
+  /** Avisos que no cambian el veredicto. */
+  warnings?: string[];
   /** Colores de entrada en hex (solo tokens). */
   colors?: { a: string; b: string };
 }
+
+export interface ContextChecks {
+  contrast: number | null;
+  restCues: string[];
+  /** null = no comprobado o no se pudo ejercitar el estado. */
+  hoverCues: string[] | null;
+  focusCues: string[] | null;
+  failed: ('contrast' | 'hover' | 'focus')[];
+}
+
+export const SUGGESTION_CONTEXT =
+  'Subraya el elemento (o márcalo con negrita o icono) en reposo. Si no, asegura un contraste ≥ 3:1 ' +
+  'con el texto circundante y añade subrayado o anillo visible en :hover y :focus.';
 
 export const SUGGESTION =
   'Añade una señal que no dependa del color: un icono (✕/✓), texto (“Error”), un cambio de borde o ' +

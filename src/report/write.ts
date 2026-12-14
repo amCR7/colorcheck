@@ -16,11 +16,9 @@ import type { PairResult } from '../results.ts';
 import { REPORT_SCHEMA_VERSION, TOOL_NAME, TOOL_VERSION } from '../version.ts';
 import { summarize } from './console.ts';
 
-export interface Artifacts {
-  a: RgbaImage;
-  b: RgbaImage;
-  mask: Mask;
-}
+export type Artifacts =
+  | { kind: 'states'; a: RgbaImage; b: RgbaImage; mask: Mask }
+  | { kind: 'context'; rest: RgbaImage; hover: RgbaImage | null; focus: RgbaImage | null };
 
 export interface ReportContext {
   results: PairResult[];
@@ -85,6 +83,18 @@ function visuals(r: PairResult, art: Artifacts | undefined, sims: CvdType[]): st
     return rows.join('');
   }
   if (!art) return '';
+  if (art.kind === 'context') {
+    const w = art.rest.width;
+    const states = [
+      figure(png64(art.rest), 'Reposo', w),
+      art.hover ? figure(png64(art.hover), ':hover', w) : '',
+      art.focus ? figure(png64(art.focus), ':focus', w) : '',
+    ].join('');
+    const simulated = sims
+      .map((s) => figure(png64(simulateImage(art.rest, s)), `Reposo · ${SIM_LABEL[s]}`, w))
+      .join('');
+    return `<div class="row">${states}</div><div class="row">${simulated}</div>`;
+  }
   // Se recorta a la zona que cambia (con margen) para que el detalle sea legible.
   const box = maskBox(art.mask);
   const crop = (img: RgbaImage) => cropImage(img, box);
@@ -104,6 +114,26 @@ function visuals(r: PairResult, art: Artifacts | undefined, sims: CvdType[]): st
     );
   }
   return rows.join('');
+}
+
+function checksTable(r: PairResult): string {
+  const c = r.checks;
+  if (!c || c.contrast === null) return '';
+  const row = (
+    label: string,
+    key: 'contrast' | 'hover' | 'focus',
+    detail: string,
+    done: boolean,
+  ) => {
+    const bad = c.failed.includes(key);
+    const mark = bad ? '✗ no cumple' : done ? '✓ cumple' : '? no comprobado';
+    return `<tr${bad ? ' class="bad"' : ''}><th>${label}</th><td>${mark}</td><td>${esc(detail)}</td></tr>`;
+  };
+  return `<table class="metrics">${[
+    row('Contraste ≥ 3:1', 'contrast', `${c.contrast.toFixed(2)}:1`, true),
+    row('Señal en :hover', 'hover', c.hoverCues?.join(', ') || '—', c.hoverCues !== null),
+    row('Señal en :focus', 'focus', c.focusCues?.join(', ') || '—', c.focusCues !== null),
+  ].join('')}</table>`;
 }
 
 function card(r: PairResult, ctx: ReportContext): string {
@@ -130,8 +160,10 @@ function card(r: PairResult, ctx: ReportContext): string {
   return `<section class="card ${bd.cls}" id="${esc(r.id)}" data-verdict="${r.verdict}">
 <h3><span class="badge ${bd.cls}">${bd.icon} ${bd.text}</span> ${esc(r.name)}</h3>
 <p>${esc(r.message)}</p>
+${checksTable(r)}
+${r.warnings?.length ? `<ul class="note">${r.warnings.map((x) => `<li>Aviso: ${esc(x)}</li>`).join('')}</ul>` : ''}
 ${r.suggestion ? `<p class="sugg"><b>Sugerencia:</b> ${esc(r.suggestion)}</p>` : ''}
-${metrics ? `<p class="small">ΔE00 (percentil ${ctx.config.percentile}) · umbral FALLA &lt; ${ctx.config.thresholds.failBelow}, PASA ≥ ${ctx.config.thresholds.passAtLeast}</p><table class="metrics">${metrics}</table>` : ''}
+${metrics ? `<p class="small">${r.kind === 'context' ? 'ΔE00 entre el texto del objetivo y el del contexto (informativo)' : `ΔE00 (percentil ${ctx.config.percentile}) · umbral FALLA &lt; ${ctx.config.thresholds.failBelow}, PASA ≥ ${ctx.config.thresholds.passAtLeast}`}</p><table class="metrics">${metrics}</table>` : ''}
 ${r.mask ? `<p class="small">Máscara: ${r.mask.count} px (${(r.mask.areaFraction * 100).toFixed(1)} % del área).</p>` : ''}
 ${diffs}
 ${visuals(r, ctx.artifacts.get(r.id), sims)}

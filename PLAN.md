@@ -1,6 +1,6 @@
 # PLAN: colorcheck
 
-Estado: plan aprobado con cambios (2026-12-14). Fases 1 y 2 completadas; 3, 4a y 5 funcionales con criterios pendientes (ver abajo). Pendientes: 4b (G183), 4c (corpus), 6 (Action).
+Estado: plan aprobado con cambios (2026-12-14). Fases 1 y 2 completadas; 3, 4a y 5 funcionales con criterios pendientes (ver abajo). 4b completada. Pendientes: 4c (corpus), 6 (Action).
 Marcar fases completadas y registrar decisiones en la sección "Registro de decisiones".
 
 ## 1. Arquitectura
@@ -98,7 +98,7 @@ Cada fase termina con tests en verde, resumen, desviaciones y commit propuesto. 
 - Entregables: diff no cromático, máscara, estadístico, veredicto de tres zonas, `pnpm calibrate`, `docs/calibration.md`.
 - Aceptación: `pnpm test:integration` da el veredicto esperado en todos los fixtures; cero falsos positivos; `pnpm calibrate` regenera el documento sin cambios entre ejecuciones.
 
-### Fase 4b: comparación de contexto (G183)
+### Fase 4b: comparación de contexto (G183) [COMPLETADA]
 - Entregables: `mode: "context"`, `ColorSource`, comprobación en reposo/hover/focus, `docs/g183.md`.
 - Fixtures y veredictos esperados:
   - enlace solo por color, contraste < 3:1 → FALLA (`contrast`);
@@ -247,3 +247,6 @@ Ninguna bloqueante. Supuesto a confirmar: el usuario es quien revisa y etiqueta 
 - 2026-12-14 (fase 4a): margen mínimo de calibración 2,0 ΔE00 por política (los rellenos planos no varían al perturbar DPR 1→2).
 - 2026-12-14 (fase 5): `report.json` sin marcas de tiempo (determinismo). `report.html` sin JS ni recursos externos; el veredicto se indica con icono + texto + borde, no solo con color.
 - 2026-12-14 (fase 5): una diferencia solo en `aria-*` cuenta como señal secundaria (CLAUDE.md) aunque no sea visual; el informe lo anota. Caso no detectado conocido (fixture `AriaOnly`).
+- 2026-12-14 (fase 4b): config `context: [{story, args, target, context}]` (lista propia) en lugar del `compare.mode` del esbozo. Color computado convertido a sRGB con canvas; fondo efectivo compuesto. Fondo con imagen, opacidad o distinto entre objetivo y contexto: NO CONCLUYENTE.
+- 2026-12-14 (fase 4b): una línea, borde u outline totalmente transparente no cuenta como señal; hacerse visible en :hover/:focus sí.
+- 2026-12-14 (fase 4b): exigir señal en hover/focus con contraste ≥ 3:1 es más estricto que una lectura literal de WCAG 1.4.1 (G183 es una técnica suficiente). Decisión del usuario; documentado en `docs/g183.md`.

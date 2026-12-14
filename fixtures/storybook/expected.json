@@ -65,5 +65,48 @@
   "Swatches · color: navy vs yellow": {
     "verdict": "PASA",
     "why": "Azul marino vs amarillo: luminancia y tono muy distintos."
+  },
+  "Link · lowContrast": {
+    "verdict": "FALLA",
+    "why": "Color solo, contraste < 3:1 (caso «enlace solo por color dentro de un párrafo»).",
+    "failed": ["contrast"]
+  },
+  "Link · noCues": {
+    "verdict": "FALLA",
+    "why": "Contraste ≥ 3:1 sin señal en hover ni focus.",
+    "failed": ["hover", "focus"]
+  },
+  "Link · noFocus": {
+    "verdict": "FALLA",
+    "why": "Señal en hover pero outline:none en focus.",
+    "failed": ["focus"]
+  },
+  "Link · good": {
+    "verdict": "PASA",
+    "why": "Contraste ≥ 3:1, subrayado en hover y anillo de foco por defecto.",
+    "failed": []
+  },
+  "Link · underline": {
+    "verdict": "PASA",
+    "why": "Subrayado en reposo.",
+    "failed": []
+  },
+  "Link · bold": {
+    "verdict": "PASA",
+    "why": "Negrita en reposo.",
+    "failed": []
+  },
+  "Link · transparentUnderline": {
+    "verdict": "PASA",
+    "why": "Subrayado transparente que se hace visible en hover y focus.",
+    "failed": []
+  },
+  "Link · good · a.nope": {
+    "verdict": "NO_CONCLUYENTE",
+    "why": "Selector inexistente."
+  },
+  "Link · good · p, a": {
+    "verdict": "NO_CONCLUYENTE",
+    "why": "Selector ambiguo."
   }
 }

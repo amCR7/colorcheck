@@ -18,6 +18,7 @@ const expected = JSON.parse(readFileSync('fixtures/storybook/expected.json', 'ut
     uncertain?: boolean;
     affected?: string[];
     knownLimitation?: boolean;
+    failed?: string[];
   }
 >;
 
@@ -44,6 +45,7 @@ describe('veredictos de los fixtures', () => {
     if (exp.uncertain) return; // sin criterio claro: solo se registra (ver docs/calibration.md)
     if (exp.acceptable) expect(exp.acceptable, `${r.reason}: ${r.message}`).toContain(r.verdict);
     else expect(r.verdict, `${r.reason}: ${r.message}`).toBe(exp.verdict);
+    if (exp.failed) expect(r.checks?.failed ?? []).toEqual(exp.failed);
     if (exp.affected) expect(r.affected).toEqual(exp.affected);
   });
 

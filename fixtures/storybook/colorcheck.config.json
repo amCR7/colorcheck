@@ -96,5 +96,88 @@
       "prop": "color",
       "values": ["navy", "yellow"]
     }
+  ],
+  "context": [
+    {
+      "name": "Link · lowContrast",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "lowContrast"
+      },
+      "target": "a",
+      "context": "p"
+    },
+    {
+      "name": "Link · noCues",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "noCues"
+      },
+      "target": "a",
+      "context": "p"
+    },
+    {
+      "name": "Link · noFocus",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "noFocus"
+      },
+      "target": "a",
+      "context": "p"
+    },
+    {
+      "name": "Link · good",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "good"
+      },
+      "target": "a",
+      "context": "p"
+    },
+    {
+      "name": "Link · underline",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "underline"
+      },
+      "target": "a",
+      "context": "p"
+    },
+    {
+      "name": "Link · bold",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "bold"
+      },
+      "target": "a",
+      "context": "p"
+    },
+    {
+      "name": "Link · transparentUnderline",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "transparentUnderline"
+      },
+      "target": "a",
+      "context": "p"
+    },
+    {
+      "name": "Link · good · a.nope",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "good"
+      },
+      "target": "a.nope",
+      "context": "p"
+    },
+    {
+      "name": "Link · good · p, a",
+      "story": "fixtures-link--default",
+      "args": {
+        "variant": "good"
+      },
+      "target": "p, a",
+      "context": "p"
+    }
   ]
 }

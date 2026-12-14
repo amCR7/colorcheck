@@ -30,6 +30,17 @@ const storyPair = z.object({
   root: z.string().optional(),
 });
 
+const contextCheck = z.object({
+  name: z.string().optional(),
+  story: z.string().min(1),
+  args: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
+  /** Selector (dentro de la raíz de Storybook) del elemento a distinguir. */
+  target: z.string().min(1),
+  /** Selector del texto circundante, o `parent`. */
+  context: z.string().min(1).default('parent'),
+  root: z.string().optional(),
+});
+
 const tokenPair = z.object({
   name: z.string().optional(),
   a: z.string().min(1),
@@ -58,6 +69,8 @@ export const configSchema = z
       .default({ width: 800, height: 600 }),
     components: z.array(component).default([]),
     pairs: z.array(storyPair).default([]),
+    /** Comparaciones elemento vs contexto dentro de un mismo render (G183). */
+    context: z.array(contextCheck).default([]),
     tokens: z.object({ pairs: z.array(tokenPair).default([]) }).default({ pairs: [] }),
   })
   .refine((c) => c.thresholds.failBelow <= c.thresholds.passAtLeast, {

@@ -22,6 +22,8 @@ const f1 = (n: number | null) => (n === null ? '—' : n.toFixed(1));
 
 const { url, server } = await startStaticServer(resolve('fixtures/storybook-static'));
 const config = await loadConfig('fixtures/storybook/colorcheck.config.json');
+// La comparación de contexto (G183) no usa estos umbrales: se excluye de la calibración.
+config.context = [];
 const base = (await collectStorybook(url, config)).results;
 const dpr2 = (await collectStorybook(url, config, () => {}, { deviceScaleFactor: 2 })).results;
 server.close();
