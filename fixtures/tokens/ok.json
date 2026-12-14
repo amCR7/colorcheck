@@ -1,0 +1,10 @@
+{
+  "color": {
+    "$type": "color",
+    "success": { "$value": "#1b5e20" },
+    "error": { "$value": "#ff1744" },
+    "ok-alias": { "$value": "{color.success}" },
+    "warning": { "$value": "#ffd600" },
+    "info": { "$value": "#0d47a1" }
+  }
+}

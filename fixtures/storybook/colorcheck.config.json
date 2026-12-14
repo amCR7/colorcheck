@@ -1,0 +1,100 @@
+{
+  "components": [
+    {
+      "name": "BorderOnly (borde rojo vs verde)",
+      "story": "fixtures-borderonly--default",
+      "prop": "status",
+      "values": ["error", "success"]
+    },
+    {
+      "name": "FillBadge (fondo rojo vs verde)",
+      "story": "fixtures-fillbadge--default",
+      "prop": "status",
+      "values": ["ok", "error"]
+    },
+    {
+      "name": "BorderIcon (borde + icono)",
+      "story": "fixtures-bordericon--default",
+      "prop": "status",
+      "values": ["neutral", "error"]
+    },
+    {
+      "name": "Luminance (claro vs oscuro)",
+      "story": "fixtures-luminance--default",
+      "prop": "status",
+      "values": ["ok", "error"]
+    },
+    {
+      "name": "TextChange (Activo vs Inactivo)",
+      "story": "fixtures-textchange--default",
+      "prop": "state",
+      "values": ["on", "off"]
+    },
+    {
+      "name": "BlueYellow (tritan)",
+      "story": "fixtures-blueyellow--default",
+      "prop": "variant",
+      "values": ["a", "b"]
+    },
+    {
+      "name": "Subtle (verdes casi iguales)",
+      "story": "fixtures-subtle--default",
+      "prop": "variant",
+      "values": ["a", "b"]
+    },
+    {
+      "name": "BorderWidth (2px vs 5px)",
+      "story": "fixtures-borderwidth--default",
+      "prop": "status",
+      "values": ["neutral", "error"]
+    },
+    {
+      "name": "Identical (sin cambios)",
+      "story": "fixtures-identical--default",
+      "prop": "variant",
+      "values": ["a", "b"]
+    },
+    {
+      "name": "RandomId (ids aleatorios)",
+      "story": "fixtures-randomid--default",
+      "prop": "variant",
+      "values": ["a", "b"]
+    },
+    {
+      "name": "AriaOnly (solo aria-invalid)",
+      "story": "fixtures-ariaonly--default",
+      "prop": "status",
+      "values": ["ok", "error"]
+    },
+    {
+      "name": "Swatches",
+      "story": "fixtures-swatches--default",
+      "prop": "color",
+      "values": ["red", "orange"]
+    },
+    {
+      "name": "Swatches",
+      "story": "fixtures-swatches--default",
+      "prop": "color",
+      "values": ["green", "brown"]
+    },
+    {
+      "name": "Swatches",
+      "story": "fixtures-swatches--default",
+      "prop": "color",
+      "values": ["blue", "violet"]
+    },
+    {
+      "name": "Swatches",
+      "story": "fixtures-swatches--default",
+      "prop": "color",
+      "values": ["turquoise", "gray"]
+    },
+    {
+      "name": "Swatches",
+      "story": "fixtures-swatches--default",
+      "prop": "color",
+      "values": ["navy", "yellow"]
+    }
+  ]
+}

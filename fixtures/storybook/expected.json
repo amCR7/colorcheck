@@ -1,0 +1,69 @@
+{
+  "BorderOnly (borde rojo vs verde) · status: error vs success": {
+    "verdict": "FALLA",
+    "affected": ["deuteranopia"],
+    "why": "Borde rojo vs verde sin más diferencia."
+  },
+  "FillBadge (fondo rojo vs verde) · status: ok vs error": {
+    "verdict": "FALLA",
+    "affected": ["deuteranopia"],
+    "why": "Relleno rojo vs verde con el mismo texto."
+  },
+  "BorderIcon (borde + icono) · status: neutral vs error": {
+    "verdict": "PASA",
+    "why": "El error añade un icono SVG."
+  },
+  "Luminance (claro vs oscuro) · status: ok vs error": {
+    "verdict": "PASA",
+    "why": "Cambio de color con cambio claro de luminancia."
+  },
+  "TextChange (Activo vs Inactivo) · state: on vs off": {
+    "verdict": "PASA",
+    "why": "Cambia el texto."
+  },
+  "BlueYellow (tritan) · variant: a vs b": {
+    "verdict": "PASA",
+    "why": "Azul vs amarillo de luminancia similar. Machado 1.0 no colapsa el par en tritanopía: se documenta."
+  },
+  "Subtle (verdes casi iguales) · variant: a vs b": {
+    "verdict": "NO_CONCLUYENTE",
+    "why": "Diferencia dudosa incluso con visión normal."
+  },
+  "BorderWidth (2px vs 5px) · status: neutral vs error": {
+    "verdict": "PASA",
+    "why": "Cambia border-width."
+  },
+  "Identical (sin cambios) · variant: a vs b": {
+    "verdict": "NO_CONCLUYENTE",
+    "why": "A y B idénticos: nada que comparar."
+  },
+  "RandomId (ids aleatorios) · variant: a vs b": {
+    "verdict": "NO_CONCLUYENTE",
+    "why": "Los ids y data-* aleatorios no son señal; píxeles idénticos."
+  },
+  "AriaOnly (solo aria-invalid) · status: ok vs error": {
+    "verdict": "PASA",
+    "knownLimitation": true,
+    "why": "Según CLAUDE.md una diferencia aria cuenta como señal secundaria, aunque no sea visual. Por criterio WCAG visual sería FALLA: limitación conocida, un caso no detectado."
+  },
+  "Swatches · color: red vs orange": {
+    "acceptable": ["PASA", "NO_CONCLUYENTE"],
+    "why": "Rojo vs naranja: ΔL* 17,7; distinguibles por luminancia también para dicrómatas. Nunca FALLA."
+  },
+  "Swatches · color: green vs brown": {
+    "uncertain": true,
+    "why": "Verde vs marrón: ΔL* 3,3 y tono similar para deutan/protan. Sin criterio claro: se registra sin contar."
+  },
+  "Swatches · color: blue vs violet": {
+    "uncertain": true,
+    "why": "Azul vs violeta: se confunden en protanopía. Sin criterio claro: se registra sin contar."
+  },
+  "Swatches · color: turquoise vs gray": {
+    "uncertain": true,
+    "why": "Turquesa vs gris: ΔL* 4,2 y poca saturación. Sin criterio claro: se registra sin contar."
+  },
+  "Swatches · color: navy vs yellow": {
+    "verdict": "PASA",
+    "why": "Azul marino vs amarillo: luminancia y tono muy distintos."
+  }
+}

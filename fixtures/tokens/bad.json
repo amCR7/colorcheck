@@ -1,0 +1,8 @@
+{
+  "color": {
+    "$type": "color",
+    "success": { "$value": "#388e3c" },
+    "error": { "$value": "#d32f2f" },
+    "ok-alias": { "$value": "{color.success}" }
+  }
+}

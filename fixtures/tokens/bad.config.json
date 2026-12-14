@@ -1,0 +1,3 @@
+{
+  "tokens": { "pairs": [{ "name": "success vs error", "a": "color.success", "b": "color.error" }] }
+}
