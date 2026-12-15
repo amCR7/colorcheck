@@ -116,7 +116,7 @@ Cada fase termina con tests en verde, resumen, desviaciones y commit propuesto. 
 - Entregables: `report.json`, `report.html`, `summary.md`, consola, `colorcheck run`, modo fail/warn.
 - Aceptación: JSON valida contra esquema y lleva `schemaVersion`; `grep -E 'https?://' report.html` sin recursos externos; tests de snapshot; exit code 1 en fail y 0 en warn.
 
-### Fase 6: GitHub Action [IMPLEMENTADA; falta la prueba en una PR real]
+### Fase 6: GitHub Action [COMPLETADA]
 - Entregables: acción compuesta que ejecuta la CLI y comenta en la PR con marcador actualizable.
 - Aceptación: `actionlint`; prueba real en una PR descartable (con confirmación).
 
@@ -258,4 +258,5 @@ Ninguna bloqueante. Supuesto a confirmar: el usuario es quien revisa y etiqueta 
 - 2026-12-14: por confirmar con revisión válida si ΔE00 sobrestima la diferencia en elementos pequeños (contorno fino, texto pequeño; p. ej. Primer `Label` attention vs accent). Umbrales sin cambios.
 - 2026-12-14: cerrados los pendientes: humo contra Storybook 7.6 (index v4; 52 pares con el veredicto esperado, ejecución manual en carpeta aislada), 43 pares de estados etiquetados de antemano, perturbaciones (DPR 2, viewport, fondo, orden) y leave-one-out, esquema `docs/report.schema.json` y tests de snapshot. La variación de S fue 0,00: los fixtures de color plano apenas estresan las perturbaciones.
 - 2026-12-14: tampoco son señal `title`, `role`, `alt`, `href`, `name`, `for`, `required`, `readonly`, ni bordes, outlines o líneas totalmente transparentes (no se ven en reposo).
-- 2026-12-15: fase 6. Acción compuesta (`action.yml`, `action/run.sh`, `action/comment.sh`): ejecuta la CLI en la imagen de Playwright fijada (instala pnpm con npm, `pnpm install --frozen-lockfile`, `pnpm build`), comenta con marcador y actualiza, no comenta en forks (aviso), recorta a 60 000 caracteres, el job falla con el código de la CLI tras comentar. Sin acciones de terceros dentro de la acción (usa `gh` y `jq` del runner). Verificada en local con Docker real y un `gh` simulado (crear y actualizar) y con `actionlint` y `shellcheck`. Workflows `ci.yml` y `colorcheck-fixtures.yml` sin ejecutar nunca en GitHub. Pendiente: prueba real en una PR descartable (requiere remoto y confirmación).
+- 2026-12-15: fase 6. Acción compuesta (`action.yml`, `action/run.sh`, `action/comment.sh`): ejecuta la CLI en la imagen de Playwright fijada (instala pnpm con npm, `pnpm install --frozen-lockfile`, `pnpm build`), comenta con marcador y actualiza, no comenta en forks (aviso), recorta a 60 000 caracteres, el job falla con el código de la CLI tras comentar. Sin acciones de terceros dentro de la acción (usa `gh` y `jq` del runner). Verificada en local con Docker real y un `gh` simulado (crear y actualizar) y con `actionlint` y `shellcheck`. Workflows `ci.yml` y `colorcheck-fixtures.yml` sin ejecutar nunca en GitHub. 
+- 2026-12-15: prueba real en la PR #1 de `amCR7/colorcheck` (repo público, rama `master` subida; `main` conserva solo el README inicial): `ci.yml` y `colorcheck-fixtures.yml` en verde, un único comentario con marcador que se actualiza en el segundo push. PR cerrada sin fusionar y rama de prueba borrada.
