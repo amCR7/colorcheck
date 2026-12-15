@@ -60,3 +60,5 @@ Salidas: `exit-code` (0 sin fallos, 1 hay FALLA, 2 error) y `report-dir`.
 
 - El Storybook tiene que estar servido en el mismo runner (red del host).
 - Hasta que la herramienta se publique, la acción se usa desde este repositorio (`uses: ./`).
+
+<!-- prueba de la acción: PR descartable -->
