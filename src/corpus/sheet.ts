@@ -118,6 +118,8 @@ ${cards}
     if (!reviewer.value.trim()) { alert('Escribe tu nombre o un apodo arriba.'); return; }
     if (missing > 0 && !confirm('Faltan ' + missing + ' tarjetas por responder. ¿Descargar de todos modos?')) return;
     labels.pairs.forEach(function (p) { p.review = saved[p.pairId] && saved[p.pairId].answers ? saved[p.pairId] : null; });
+    // El nombre se fija al descargar: así no depende de cuándo se escribió.
+    labels.pairs.forEach(function (p) { if (p.review) p.review.reviewer = reviewer.value.trim(); });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(labels, null, 2) + '\\n'], { type: 'application/json' }));
     a.download = labels.system + '.labels.json';

@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "system": "carbon",
+  "storybookUrl": "https://react.carbondesignsystem.com",
+  "indexSha256": "365943129a2965b20a5c95e2a86ecec22143c9176e6049176321253693ecb2fc",
+  "samplingSeed": 20261214,
+  "pairs": [
+    {
+      "pairId": "carbon/components-notifications-inline--default|kind:success|warning",
+      "a": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "success"
+        },
+        "captureSha256": "63c165e7d6204374ef19068d64d0251a6d64f395ed33f1a420c7c7f058881508"
+      },
+      "b": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "warning"
+        },
+        "captureSha256": "4fcb2a90dfb287c1335f04226540c43addda96191502f42fe2fb44128cde07dc"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:56.942Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-textarea--default|invalid:false|true",
+      "a": {
+        "storyId": "components-textarea--default",
+        "args": {
+          "invalid": false
+        },
+        "captureSha256": "d586a713483ce2d6e162c259252a18eeb34e33e9a58e57a13a383875998281f9"
+      },
+      "b": {
+        "storyId": "components-textarea--default",
+        "args": {
+          "invalid": true
+        },
+        "captureSha256": "a5ff8c45d71aa7903c3f92baa1ee9777989b0e890f67e8d81938e38ba1a298c1"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:56.992Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-notifications-inline--default|kind:success|info",
+      "a": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "success"
+        },
+        "captureSha256": "63c165e7d6204374ef19068d64d0251a6d64f395ed33f1a420c7c7f058881508"
+      },
+      "b": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "info"
+        },
+        "captureSha256": "e6cd707ba2e49e88f2b54557a6b6ad377c405e8e726ef4e1d77ae7b08022ac75"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.042Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-toggle--default|toggled:false|true",
+      "a": {
+        "storyId": "components-toggle--default",
+        "args": {
+          "toggled": false
+        },
+        "captureSha256": "46ae9f023e9c26ba3c3dc95bb3d5b682712d304579d4ba69dbec8d58c62d507c"
+      },
+      "b": {
+        "storyId": "components-toggle--default",
+        "args": {
+          "toggled": true
+        },
+        "captureSha256": "f17a5a352229ea45337151750ed7e44a0be0af7c80392a73f43e0d08a2d31848"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.091Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-notifications-inline--default|kind:error|info",
+      "a": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "error"
+        },
+        "captureSha256": "b57b46e3a92aae402d392ed528bdc8ce1f9630fee2f937825005d199db21c605"
+      },
+      "b": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "info"
+        },
+        "captureSha256": "e6cd707ba2e49e88f2b54557a6b6ad377c405e8e726ef4e1d77ae7b08022ac75"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.142Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-notifications-inline--default|kind:warning|info",
+      "a": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "warning"
+        },
+        "captureSha256": "4fcb2a90dfb287c1335f04226540c43addda96191502f42fe2fb44128cde07dc"
+      },
+      "b": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "info"
+        },
+        "captureSha256": "e6cd707ba2e49e88f2b54557a6b6ad377c405e8e726ef4e1d77ae7b08022ac75"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.191Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-notifications-inline--default|kind:error|success",
+      "a": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "error"
+        },
+        "captureSha256": "b57b46e3a92aae402d392ed528bdc8ce1f9630fee2f937825005d199db21c605"
+      },
+      "b": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "success"
+        },
+        "captureSha256": "63c165e7d6204374ef19068d64d0251a6d64f395ed33f1a420c7c7f058881508"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.242Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-checkbox--default|invalid:false|true",
+      "a": {
+        "storyId": "components-checkbox--default",
+        "args": {
+          "invalid": false
+        },
+        "captureSha256": "c7faf21dad4efe6f4af69fa3441a1c5c152ff82ef4bc84d0ab07828d96d11949"
+      },
+      "b": {
+        "storyId": "components-checkbox--default",
+        "args": {
+          "invalid": true
+        },
+        "captureSha256": "4b50a9a20aa8c9b443ea40c6913bc82b3abf3c6933a923811c3e0a69fed42180"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.286Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-progressbar--default|status:finished|error",
+      "a": {
+        "storyId": "components-progressbar--default",
+        "args": {
+          "status": "finished"
+        },
+        "captureSha256": "cc4edfaee20dc3fff723dd7f4f9ef33b56388f1c323ce397ae9215d19d47469c"
+      },
+      "b": {
+        "storyId": "components-progressbar--default",
+        "args": {
+          "status": "error"
+        },
+        "captureSha256": "02e9ff63c8b94a1591ae7bf9cd2ea3b510c676b82bfd36f634b96c0b5143d9cc"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.325Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-textinput--default|warn:false|true",
+      "a": {
+        "storyId": "components-textinput--default",
+        "args": {
+          "warn": false
+        },
+        "captureSha256": "a9ab6b720f231a49f89c26208878e1077274ace5930f074f034561bc5102d6c8"
+      },
+      "b": {
+        "storyId": "components-textinput--default",
+        "args": {
+          "warn": true
+        },
+        "captureSha256": "8dad703079721aa455f24f2f67e357c5460a3ee4f2e938a56299b9b27096c946"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.376Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-select--default|invalid:false|true",
+      "a": {
+        "storyId": "components-select--default",
+        "args": {
+          "invalid": false
+        },
+        "captureSha256": "95e229f1c5fee366b76dd633a01e9f61ee77e31cba99a28ef224a9520184dd16"
+      },
+      "b": {
+        "storyId": "components-select--default",
+        "args": {
+          "invalid": true
+        },
+        "captureSha256": "f0498034fa2d057e4972c4d437a0bf2671909af74d706f4cb00d0630a1ea6146"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.425Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-dropdown--default|invalid:false|true",
+      "a": {
+        "storyId": "components-dropdown--default",
+        "args": {
+          "invalid": false
+        },
+        "captureSha256": "74f3f89b63683e6dc5175da159ea15829f1cc5658075f020883b0becfc21963c"
+      },
+      "b": {
+        "storyId": "components-dropdown--default",
+        "args": {
+          "invalid": true
+        },
+        "captureSha256": "601c3050a1f3df116247397398cd5f0e3a498a3e2b1408028c359d1c48e139a7"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.475Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-numberinput--default|invalid:false|true",
+      "a": {
+        "storyId": "components-numberinput--default",
+        "args": {
+          "invalid": false
+        },
+        "captureSha256": "cef32498d9a3f4098acceba5331fecd9683428782a6d76c58eb865d29b515db0"
+      },
+      "b": {
+        "storyId": "components-numberinput--default",
+        "args": {
+          "invalid": true
+        },
+        "captureSha256": "b242b595023ecd522bfec870c12fc89641646909960209e0354589c4d820ad7a"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.523Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-textinput--default|invalid:false|true",
+      "a": {
+        "storyId": "components-textinput--default",
+        "args": {
+          "invalid": false
+        },
+        "captureSha256": "a9ab6b720f231a49f89c26208878e1077274ace5930f074f034561bc5102d6c8"
+      },
+      "b": {
+        "storyId": "components-textinput--default",
+        "args": {
+          "invalid": true
+        },
+        "captureSha256": "60a5889326d4b926f416d3c72a8217aeddf59701341bc36abd51d107738945b4"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.574Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-iconbutton--default[kind=ghost]|isSelected:false|true",
+      "a": {
+        "storyId": "components-iconbutton--default",
+        "args": {
+          "kind": "ghost",
+          "isSelected": false
+        },
+        "captureSha256": "7731f23777e64b01f20a0456d1847087c255906f4345a80f7b1a6a3f1d7daf93"
+      },
+      "b": {
+        "storyId": "components-iconbutton--default",
+        "args": {
+          "kind": "ghost",
+          "isSelected": true
+        },
+        "captureSha256": "49f8bcc903b9c272e4a7df9f8631dd76c1a0ef87ecfb69edb33fea78ffec1ed5"
+      },
+      "sample": "random-inconclusive",
+      "tool": {
+        "verdict": "NO_CONCLUYENTE",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {
+          "protanopia": 4.745327420317484,
+          "deuteranopia": 4.74533052673247,
+          "tritanopia": 4.745332121226685
+        }
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.674Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "no",
+          "sameInSimulation": "no"
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-progressbar--default|status:active|error",
+      "a": {
+        "storyId": "components-progressbar--default",
+        "args": {
+          "status": "active"
+        },
+        "captureSha256": "4fe1c37e8fda42322b3644430f4c51254dba1a183caf439663b51b8e8f072e08"
+      },
+      "b": {
+        "storyId": "components-progressbar--default",
+        "args": {
+          "status": "error"
+        },
+        "captureSha256": "02e9ff63c8b94a1591ae7bf9cd2ea3b510c676b82bfd36f634b96c0b5143d9cc"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.725Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-notifications-inline--default|kind:error|warning",
+      "a": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "error"
+        },
+        "captureSha256": "b57b46e3a92aae402d392ed528bdc8ce1f9630fee2f937825005d199db21c605"
+      },
+      "b": {
+        "storyId": "components-notifications-inline--default",
+        "args": {
+          "kind": "warning"
+        },
+        "captureSha256": "4fcb2a90dfb287c1335f04226540c43addda96191502f42fe2fb44128cde07dc"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.773Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-progressbar--default|status:active|finished",
+      "a": {
+        "storyId": "components-progressbar--default",
+        "args": {
+          "status": "active"
+        },
+        "captureSha256": "4fe1c37e8fda42322b3644430f4c51254dba1a183caf439663b51b8e8f072e08"
+      },
+      "b": {
+        "storyId": "components-progressbar--default",
+        "args": {
+          "status": "finished"
+        },
+        "captureSha256": "cc4edfaee20dc3fff723dd7f4f9ef33b56388f1c323ce397ae9215d19d47469c"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.822Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    },
+    {
+      "pairId": "carbon/components-notifications-toast--default|kind:error|success",
+      "a": {
+        "storyId": "components-notifications-toast--default",
+        "args": {
+          "kind": "error"
+        },
+        "captureSha256": "a75c50115a0268e3bbc94994a2ac9037e88f4374a490a3d042b08ca7149c1cf7"
+      },
+      "b": {
+        "storyId": "components-notifications-toast--default",
+        "args": {
+          "kind": "success"
+        },
+        "captureSha256": "27e109094cc912f624558136769f90ef386e7503e6a1e0b05214155ec8133850"
+      },
+      "sample": "random-pass",
+      "tool": {
+        "verdict": "PASA",
+        "version": "0.1.0",
+        "thresholdsVersion": "10/20/5@p90",
+        "metrics": {}
+      },
+      "review": {
+        "reviewer": "Claude (IA, no humano)",
+        "reviewedAt": "2026-12-15T18:14:57.874Z",
+        "humanVerdict": "PASA",
+        "nonChromaticCues": [],
+        "notes": "",
+        "answers": {
+          "otherChange": "si",
+          "sameInSimulation": null
+        }
+      }
+    }
+  ]
+}

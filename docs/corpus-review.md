@@ -49,3 +49,27 @@ Si una captura cambia, su etiqueta queda obsoleta y no cuenta.
 Sus historias ignoran el `arg` por URL (A y B idénticos): Carbon `Button`; Primer `CheckboxGroup`,
 `RadioGroup` y `ToggleSwitch`; Fluent `MessageBar`, `PresenceBadge` y `Checkbox`.
 Quedan 12 componentes en Carbon, 11 en Primer y **9 en Fluent** (por debajo de los 10 previstos).
+
+## Resultados (2026-12-15)
+
+**Aviso importante:** las etiquetas actuales las hizo **Claude (IA)** mirando las capturas, no una
+persona con visión normal. Es una aproximación útil para detectar problemas, no una medición
+independiente: el revisor comparte sesgos con quien escribió la herramienta y no se midió su
+fiabilidad. Las cifras no deben citarse como precisión validada hasta que una persona repita la
+revisión (`pnpm label:validate && pnpm corpus:metrics` con sus archivos). La tabla de
+`corpus/metrics.md` muestra el revisor de cada sistema.
+
+| Sistema        | FALLA / PASA / NC | Precisión | Recall estimado       |
+| -------------- | ----------------- | --------- | --------------------- |
+| Carbon         | 0 / 18 / 1        | sin FALLA | 0 omitidos de 18 PASA |
+| Primer         | 6 / 16 / 1        | 6/6       | 2 omitidos de 16 PASA |
+| Fluent (ciego) | 1 / 18 / 2        | 1/1       | 0 omitidos de 17 PASA |
+
+- **Falsos positivos: 0.** Todos los FALLA de la herramienta se confirmaron.
+- **Omisiones (PASA que el revisor marcó FALLA):** Primer `Button` default vs danger y `IconButton`
+  default vs danger (S ≈ 24, texto o trazo fino de color en un botón gris). Con trazos finos la
+  diferencia percibida parece menor que la que mide ΔE00. Es el error que el producto prefiere
+  (un caso no detectado antes que un falso positivo): no se cambian los umbrales.
+- **NO CONCLUYENTE donde el revisor sí vio diferencia:** `IconButton selected` (Carbon) y
+  `ToggleButton` (Fluent): solo cambia el gris de fondo, ΔE00 normal < 5.
+- Las muestras son pequeñas (1 a 6 FALLA por sistema): los intervalos son muy anchos.

@@ -1,6 +1,6 @@
 # PLAN: colorcheck
 
-Estado: plan aprobado con cambios (2026-12-14). Fases 1, 2, 3, 4a y 5 completadas. 4b completada; 4c con herramientas listas, pendiente de etiquetado. Pendiente: 6 (Action).
+Estado: plan aprobado con cambios (2026-12-14). Fases 1, 2, 3, 4a y 5 completadas. 4b, 4c (revisor IA) y 6 completadas.
 Marcar fases completadas y registrar decisiones en la sección "Registro de decisiones".
 
 ## 1. Arquitectura
@@ -107,8 +107,8 @@ Cada fase termina con tests en verde, resumen, desviaciones y commit propuesto. 
   - selector ambiguo o inexistente → NO CONCLUYENTE.
 - Aceptación: `pnpm test:integration` pasa con todos; informe indica subcomprobación fallida.
 
-### Fase 4c: corpus público y medición de precisión/recall [HERRAMIENTAS LISTAS; falta etiquetado manual]
-- **Pendiente: revisión del usuario y métricas. Fluent tiene 9 componentes (previstos 10-15).**
+### Fase 4c: corpus público y medición de precisión/recall [COMPLETADA con revisor IA; falta revisión humana]
+- Etiquetado hecho por Claude (IA) el 2026-12-15 por indicación del usuario (sin acceso a una persona con visión normal; el usuario es daltónico): 0 falsos positivos, ver `docs/corpus-review.md`. **Pendiente: repetir con una persona con visión normal.** Fluent tiene 9 componentes (previstos 10-15).
 - Entregables: `corpus/*.config.ts`, formato de etiquetas, scripts de revisión, informe de precisión y recall, `docs/corpus-review.md`.
 - Aceptación: `pnpm corpus:run` genera informe por sistema; `pnpm label:validate` valida los archivos de etiquetas; `pnpm corpus:metrics` calcula precisión, recall estimado e intervalos; todo reproducible con la misma semilla.
 
@@ -261,3 +261,4 @@ Ninguna bloqueante. Supuesto a confirmar: el usuario es quien revisa y etiqueta 
 - 2026-12-15: fase 6. Acción compuesta (`action.yml`, `action/run.sh`, `action/comment.sh`): ejecuta la CLI en la imagen de Playwright fijada (instala pnpm con npm, `pnpm install --frozen-lockfile`, `pnpm build`), comenta con marcador y actualiza, no comenta en forks (aviso), recorta a 60 000 caracteres, el job falla con el código de la CLI tras comentar. Sin acciones de terceros dentro de la acción (usa `gh` y `jq` del runner). Verificada en local con Docker real y un `gh` simulado (crear y actualizar) y con `actionlint` y `shellcheck`. Workflows `ci.yml` y `colorcheck-fixtures.yml` sin ejecutar nunca en GitHub. 
 - 2026-12-15: prueba real en la PR #1 de `amCR7/colorcheck` (repo público, rama `master` subida; `main` conserva solo el README inicial): `ci.yml` y `colorcheck-fixtures.yml` en verde, un único comentario con marcador que se actualiza en el segundo push. PR cerrada sin fusionar y rama de prueba borrada.
 - 2026-12-15: primera ronda de etiquetas descartada: el revisor entendió FALLA como «solo cambia el color» (mitad del criterio), con 22/23 FALLA en Primer. Hojas rehechas con dos preguntas explícitas (otra señal / iguales en simulación) de las que se deriva el veredicto, y campo opcional `answers` en las etiquetas (schemaVersion sigue en 1, cambio aditivo). Las etiquetas antiguas se ignoran en la hoja. Corregido: el criterio de FALLA es doble y la hoja lo hacía ambiguo.
+- 2026-12-15: etiquetas del corpus hechas por Claude (IA) mirando las capturas, sin ver los veredictos de la herramienta; firmadas como «Claude (IA, no humano)». Resultado: 0 FP; 2 omisiones en Primer con trazos finos. No se tocaron umbrales (Fluent es ciego). Fix: el revisor se fija al descargar la hoja, no al responder. Test de integración de la hoja en navegador real.
