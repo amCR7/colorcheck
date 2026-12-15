@@ -182,7 +182,7 @@ Los tres exponen `index.json` accesible (v5, Storybook 8+, compatible con 7+) e 
 - `pnpm calibrate` puede leer solo etiquetas PASA/FALLA no obsoletas. Aviso en la doc: la muestra no es aleatoria (todos los FALLA + muestra de PASA), por lo que sirve para restricciones y comprobación de FP, no como distribución no sesgada.
 - `DUDOSO` alimenta el paso posterior de validación con usuarios.
 
-### Validación posterior con usuarios daltónicos (no se implementa; solo el formato)
+### Validación con usuarios daltónicos [IMPLEMENTADA 2026-12-15; sin participantes aún] (ver `docs/validation.md`)
 `corpus/validation/schema.json` + registros `*.jsonl`, uno por respuesta:
 ```
 { "schemaVersion": 1, "pairId": "...", "participantId": "p-007 (anónimo)",
@@ -262,3 +262,4 @@ Ninguna bloqueante. Supuesto a confirmar: el usuario es quien revisa y etiqueta 
 - 2026-12-15: prueba real en la PR #1 de `amCR7/colorcheck` (repo público, rama `master` subida; `main` conserva solo el README inicial): `ci.yml` y `colorcheck-fixtures.yml` en verde, un único comentario con marcador que se actualiza en el segundo push. PR cerrada sin fusionar y rama de prueba borrada.
 - 2026-12-15: primera ronda de etiquetas descartada: el revisor entendió FALLA como «solo cambia el color» (mitad del criterio), con 22/23 FALLA en Primer. Hojas rehechas con dos preguntas explícitas (otra señal / iguales en simulación) de las que se deriva el veredicto, y campo opcional `answers` en las etiquetas (schemaVersion sigue en 1, cambio aditivo). Las etiquetas antiguas se ignoran en la hoja. Corregido: el criterio de FALLA es doble y la hoja lo hacía ambiguo.
 - 2026-12-15: etiquetas del corpus hechas por Claude (IA) mirando las capturas, sin ver los veredictos de la herramienta; firmadas como «Claude (IA, no humano)». Resultado: 0 FP; 2 omisiones en Primer con trazos finos. No se tocaron umbrales (Fluent es ciego). Fix: el revisor se fija al descargar la hoja, no al responder. Test de integración de la hoja en navegador real.
+- 2026-12-15: validación con personas daltónicas implementada a petición del usuario (antes solo había formato): hoja autocontenida `pnpm validation:sheet` (solo capturas originales, orden y lado aleatorios, consentimiento, 4 pruebas de control), análisis `pnpm validation:report` (acuerdo en FALLA, posibles falsos positivos y omisiones; los anómalos no contradicen un FALLA porque la simulación es al 100 %) y resumen agregado versionable. Las respuestas individuales van en `corpus/validation/responses/` (ignorada por git). Estímulos: pares de solo color de corpus y fixtures (53 pares + 4 de control).

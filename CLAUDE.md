@@ -132,9 +132,10 @@ Requieren Node LTS (`nvm use`, ver `.nvmrc`) y pnpm (`corepack enable`).
 - `pnpm fixtures:build`: compila el Storybook de fixtures (`fixtures/storybook-static`).
 - `pnpm test:integration`: fixtures reales dentro de Docker (imagen oficial de Playwright fijada).
 - `pnpm calibrate`: recalcula `docs/calibration.md` (Docker). Falla si hay falsos positivos.
-- `pnpm schema`: regenera `docs/report.schema.json`.
+- `pnpm schema`: regenera `docs/report.schema.json` y `corpus/validation/schema.json`.
 - `pnpm demo`: genera `colorcheck-report/` con los fixtures (Docker).
 - `pnpm docker:run <cmd>`: ejecuta cualquier comando dentro de la imagen de Playwright.
 - `pnpm colorcheck run|tokens ...`: CLI desde las fuentes (`node src/cli/main.ts`).
 - `pnpm corpus:run [sistema]` (Docker y red), `pnpm corpus:review-sheet`, `pnpm label:validate`,
   `pnpm corpus:metrics`: corpus público (ver `docs/corpus-review.md`).
+- `pnpm validation:sheet` (Docker) / `pnpm validation:report`: validación con personas daltónicas (ver `docs/validation.md`).

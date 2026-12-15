@@ -12,3 +12,4 @@ corpus/runs
 corpus/metrics.md
 docs/report.schema.json
 tests/unit/__snapshots__
+corpus/validation/schema.json

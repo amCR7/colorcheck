@@ -6,3 +6,4 @@ coverage
 fixtures/storybook-static
 colorcheck-report
 corpus/runs
+corpus/validation/responses

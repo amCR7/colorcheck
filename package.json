@@ -26,7 +26,9 @@
     "corpus:review-sheet": "node scripts/corpus-sheet.ts",
     "label:validate": "node scripts/label-validate.ts",
     "corpus:metrics": "node scripts/corpus-metrics.ts",
-    "schema": "node scripts/report-schema.ts"
+    "schema": "node scripts/report-schema.ts",
+    "validation:sheet": "pnpm check:playwright-version && pnpm fixtures:build && bash scripts/docker.sh node scripts/fixtures-run.ts && node scripts/validation-sheet.ts",
+    "validation:report": "node scripts/validation-report.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
