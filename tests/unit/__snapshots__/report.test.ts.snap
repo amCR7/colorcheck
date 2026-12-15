@@ -1,0 +1,63 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`informes > report.html es autocontenido, escapa el texto y no cambia 1`] = `
+"<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>colorcheck — informe</title><style>
+:root{--fg:#1b1f23;--bg:#fff;--mut:#586069;--line:#d0d7de}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg);margin:0;padding:24px;max-width:1100px;margin-inline:auto}
+h1{margin:0 0 4px}h3{margin:0 0 8px}h4{margin:12px 0 4px}code{font-size:12px;word-break:break-all}
+.sum{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.sum div{border:2px solid var(--line);border-radius:8px;padding:8px 14px}
+.card{border:1px solid var(--line);border-left-width:8px;border-radius:8px;padding:14px 16px;margin:16px 0}
+.card.fail{border-left-color:#b71c1c}.card.pass{border-left-color:#1b5e20}.card.inc{border-left-color:#8a6d00;border-left-style:dashed}
+.badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:700;border:2px solid currentColor}
+.badge.fail{color:#b71c1c}.badge.pass{color:#1b5e20}.badge.inc{color:#6b5300;border-style:dashed}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0}figure{margin:0}figcaption{font-size:12px;color:var(--mut)}
+img{width:100%;height:auto;border:1px solid var(--line);display:block}.sw{width:100%;max-width:240px;height:56px;border:1px solid var(--line);border-radius:4px}
+table.metrics{border-collapse:collapse;margin:8px 0}
+.metrics th,.metrics td{border-bottom:1px solid var(--line);padding:2px 12px 2px 0;text-align:left}.metrics tr.bad{font-weight:700}
+.sugg{background:#f6f8fa;border-radius:6px;padding:6px 10px}.small,.note{font-size:12px;color:var(--mut)}
+</style></head><body>
+<h1>colorcheck</h1>
+<p class="small">colorcheck 0.1.0 · tokens: <code>tokens.json</code> · modo fail · esquema 1</p>
+<div class="sum"><div>✗ <b>1</b> fallan</div><div>? <b>0</b> no concluyentes</div><div>✓ <b>1</b> pasan</div><div><b>2</b> pares</div></div>
+<section class="card fail" id="tokens:ok|error" data-verdict="FALLA">
+<h3><span class="badge fail">✗ FALLA</span> éxito vs error &lt;b&gt;</h3>
+<p>Casi indistinguibles en deuteranopia (ΔE00 mín. 5.2).</p>
+
+
+<p class="sugg"><b>Sugerencia:</b> Añade una señal que no dependa del color: un icono (✕/✓), texto (“Error”), un cambio de borde o subrayado, o un patrón.</p>
+<p class="small">ΔE00 (percentil 90) · umbral FALLA &lt; 10, PASA ≥ 20</p><table class="metrics"><tr><th>Visión normal</th><td>66.0</td></tr><tr><th>Protanopía</th><td>17.0 ? dudoso</td></tr><tr class="bad"><th>Deuteranopía</th><td>5.2 ✗ afectado</td></tr><tr><th>Tritanopía</th><td>61.3</td></tr></table>
+
+
+<div class="row"><figure><div class="sw" style="background:#388e3c" role="img" aria-label="A #388e3c"></div><figcaption>A <code>#388e3c</code></figcaption></figure><figure><div class="sw" style="background:#d32f2f" role="img" aria-label="B #d32f2f"></div><figcaption>B <code>#d32f2f</code></figcaption></figure></div><div class="row"><figure><div class="sw" style="background:#918234" role="img" aria-label="A · Protanopía #918234"></div><figcaption>A · Protanopía <code>#918234</code></figcaption></figure><figure><div class="sw" style="background:#62592d" role="img" aria-label="B · Protanopía #62592d"></div><figcaption>B · Protanopía <code>#62592d</code></figcaption></figure></div><div class="row"><figure><div class="sw" style="background:#867a42" role="img" aria-label="A · Deuteranopía #867a42"></div><figcaption>A · Deuteranopía <code>#867a42</code></figcaption></figure><figure><div class="sw" style="background:#8b7c28" role="img" aria-label="B · Deuteranopía #8b7c28"></div><figcaption>B · Deuteranopía <code>#8b7c28</code></figcaption></figure></div><div class="row"><figure><div class="sw" style="background:#288a7c" role="img" aria-label="A · Tritanopía #288a7c"></div><figcaption>A · Tritanopía <code>#288a7c</code></figcaption></figure><figure><div class="sw" style="background:#e80032" role="img" aria-label="B · Tritanopía #e80032"></div><figcaption>B · Tritanopía <code>#e80032</code></figcaption></figure></div>
+<p class="small">Entrada A: <code>ok</code><br>Entrada B: <code>error</code></p>
+</section>
+<section class="card pass" id="tokens:warn|info" data-verdict="PASA">
+<h3><span class="badge pass">✓ PASA</span> aviso vs info</h3>
+<p>Distinguibles bajo todas las simulaciones (ΔE00 mín. 60.5).</p>
+
+
+
+<p class="small">ΔE00 (percentil 90) · umbral FALLA &lt; 10, PASA ≥ 20</p><table class="metrics"><tr><th>Visión normal</th><td>79.2</td></tr><tr><th>Protanopía</th><td>74.2</td></tr><tr><th>Deuteranopía</th><td>81.1</td></tr><tr><th>Tritanopía</th><td>60.5</td></tr></table>
+
+
+<div class="row"><figure><div class="sw" style="background:#ffd600" role="img" aria-label="A #ffd600"></div><figcaption>A <code>#ffd600</code></figcaption></figure><figure><div class="sw" style="background:#0d47a1" role="img" aria-label="B #0d47a1"></div><figcaption>B <code>#0d47a1</code></figcaption></figure></div><div class="row"><figure><div class="sw" style="background:#efd200" role="img" aria-label="A · Protanopía #efd200"></div><figcaption>A · Protanopía <code>#efd200</code></figcaption></figure><figure><div class="sw" style="background:#0052a4" role="img" aria-label="B · Protanopía #0052a4"></div><figcaption>B · Protanopía <code>#0052a4</code></figcaption></figure></div><div class="row"><figure><div class="sw" style="background:#f9de23" role="img" aria-label="A · Deuteranopía #f9de23"></div><figcaption>A · Deuteranopía <code>#f9de23</code></figcaption></figure><figure><div class="sw" style="background:#00469f" role="img" aria-label="B · Deuteranopía #00469f"></div><figcaption>B · Deuteranopía <code>#00469f</code></figcaption></figure></div><div class="row"><figure><div class="sw" style="background:#ffc3b6" role="img" aria-label="A · Tritanopía #ffc3b6"></div><figcaption>A · Tritanopía <code>#ffc3b6</code></figcaption></figure><figure><div class="sw" style="background:#005e6d" role="img" aria-label="B · Tritanopía #005e6d"></div><figcaption>B · Tritanopía <code>#005e6d</code></figcaption></figure></div>
+<p class="small">Entrada A: <code>warn</code><br>Entrada B: <code>info</code></p>
+</section>
+</body></html>
+"
+`;
+
+exports[`informes > summary.md no cambia 1`] = `
+"## colorcheck: ✗ hay fallos
+
+| ✗ Fallan | ? No concluyentes | ✓ Pasan | Total |
+|---:|---:|---:|---:|
+| 1 | 0 | 1 | 2 |
+
+### Fallos
+
+- **éxito vs error <b>**: Casi indistinguibles en deuteranopia (ΔE00 mín. 5.2). _Añade una señal que no dependa del color: un icono (✕/✓), texto (“Error”), un cambio de borde o subrayado, o un patrón._
+"
+`;

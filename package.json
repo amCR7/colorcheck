@@ -25,7 +25,8 @@
     "corpus:run": "bash scripts/docker.sh node scripts/corpus-run.ts",
     "corpus:review-sheet": "node scripts/corpus-sheet.ts",
     "label:validate": "node scripts/label-validate.ts",
-    "corpus:metrics": "node scripts/corpus-metrics.ts"
+    "corpus:metrics": "node scripts/corpus-metrics.ts",
+    "schema": "node scripts/report-schema.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

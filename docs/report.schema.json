@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "storybook",
+            "tokens"
+          ]
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "location"
+      ],
+      "additionalProperties": false
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "fail",
+            "warn"
+          ]
+        },
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "failBelow": {
+              "type": "number"
+            },
+            "passAtLeast": {
+              "type": "number"
+            },
+            "normalFloor": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "failBelow",
+            "passAtLeast",
+            "normalFloor"
+          ],
+          "additionalProperties": false
+        },
+        "percentile": {
+          "type": "number"
+        },
+        "simulations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "protanopia",
+              "deuteranopia",
+              "tritanopia"
+            ]
+          }
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mode",
+        "thresholds",
+        "percentile",
+        "simulations",
+        "viewport"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "PASA": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "FALLA": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "NO_CONCLUYENTE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "total",
+        "PASA",
+        "FALLA",
+        "NO_CONCLUYENTE"
+      ],
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "state-pair",
+              "tokens",
+              "context"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "PASA",
+              "FALLA",
+              "NO_CONCLUYENTE"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "affected": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "protanopia",
+                "deuteranopia",
+                "tritanopia"
+              ]
+            }
+          },
+          "borderline": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "protanopia",
+                "deuteranopia",
+                "tritanopia"
+              ]
+            }
+          },
+          "statistic": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "normal": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "simulations": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "protanopia",
+                "deuteranopia",
+                "tritanopia"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nonChromatic": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "structure",
+                    "attribute",
+                    "style",
+                    "geometry",
+                    "pseudo",
+                    "svg"
+                  ]
+                },
+                "where": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "where",
+                "detail"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "mask": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "areaFraction": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "count",
+              "areaFraction"
+            ],
+            "additionalProperties": false
+          },
+          "suggestion": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "string"
+              },
+              "b": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "string"
+              },
+              "b": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "contrast": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "restCues": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hoverCues": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "focusCues": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "failed": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "contrast",
+                    "hover",
+                    "focus"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "contrast",
+              "restCues",
+              "hoverCues",
+              "focusCues",
+              "failed"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "verdict",
+          "reason",
+          "message",
+          "affected",
+          "borderline",
+          "statistic",
+          "normal",
+          "simulations",
+          "nonChromatic",
+          "inputs"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "tool",
+    "source",
+    "config",
+    "summary",
+    "results"
+  ],
+  "additionalProperties": false
+}

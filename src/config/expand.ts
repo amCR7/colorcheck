@@ -1,4 +1,5 @@
 import type { ArgValue } from '../capture/storybook.ts';
+import { ColorcheckError } from '../errors.ts';
 import type { Config } from './schema.ts';
 
 export interface PairSpec {
@@ -25,12 +26,14 @@ export function expandPairs(config: Config): PairSpec[] {
   const out: PairSpec[] = [];
   for (const c of config.components) {
     const label = c.name ?? c.story;
+    // Los args fijos forman parte del id: dos entradas que solo difieren en ellos son pares distintos.
+    const fixed = c.args ? `[${argsKey(c.args)}]` : '';
     for (let i = 0; i < c.values.length; i++) {
       for (let j = i + 1; j < c.values.length; j++) {
         const va = c.values[i]!;
         const vb = c.values[j]!;
         out.push({
-          id: `${c.story}|${c.prop}:${va}|${vb}`,
+          id: `${c.story}${fixed}|${c.prop}:${va}|${vb}`,
           name: `${label} · ${c.prop}: ${va} vs ${vb}`,
           a: { story: c.story, args: { ...c.args, [c.prop]: va } },
           b: { story: c.story, args: { ...c.args, [c.prop]: vb } },
@@ -49,6 +52,13 @@ export function expandPairs(config: Config): PairSpec[] {
       b,
       root: p.root,
     });
+  }
+  const seen = new Set<string>();
+  for (const spec of out) {
+    if (seen.has(spec.id)) {
+      throw new ColorcheckError(`Par repetido en la configuración: "${spec.name}" (${spec.id}).`);
+    }
+    seen.add(spec.id);
   }
   return out;
 }

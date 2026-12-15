@@ -10,3 +10,5 @@ colorcheck-report
 docs/calibration.md
 corpus/runs
 corpus/metrics.md
+docs/report.schema.json
+tests/unit/__snapshots__

@@ -8,6 +8,33 @@ function label(n: SnapshotNode, path: string): string {
   return path || n.tag;
 }
 
+/** Capas de un `box-shadow` computado sin colores: [x, y, desenfoque, extensión, inset]. */
+function shadowLayers(value: string): number[][] {
+  if (value === 'none') return [];
+  return value.split(',').map((layer) => {
+    const [x = 0, y = 0, blur = 0, spread = 0] = (layer.match(/-?[\d.]+(?=px)/g) ?? []).map(Number);
+    return [x, y, blur, spread, /\binset\b/.test(layer) ? 1 : 0];
+  });
+}
+
+/**
+ * Una sombra solo es señal si cambia su forma de manera apreciable: extensión (anillos) ≥ 1px o
+ * desplazamiento ≥ 2px. Cambios de desenfoque o de 1px casi no se ven.
+ */
+export function isVisibleShadowChange(a: string, b: string): boolean {
+  const la = shadowLayers(a);
+  const lb = shadowLayers(b);
+  const none = [0, 0, 0, 0, 0];
+  for (let i = 0; i < Math.max(la.length, lb.length); i++) {
+    const [x1, y1, , s1, in1] = la[i] ?? none;
+    const [x2, y2, , s2, in2] = lb[i] ?? none;
+    if (Math.abs(s1! - s2!) >= 1) return true;
+    if (Math.abs(x1! - x2!) >= 2 || Math.abs(y1! - y2!) >= 2) return true;
+    if (in1 !== in2 && (s1! >= 1 || s2! >= 1)) return true;
+  }
+  return false;
+}
+
 function diffNode(a: SnapshotNode, b: SnapshotNode, path: string, out: NonChromaticDiff[]): void {
   const where = label(a, path);
   if (a.tag !== b.tag) {
@@ -32,6 +59,7 @@ function diffNode(a: SnapshotNode, b: SnapshotNode, path: string, out: NonChroma
     }
   }
   for (const k of Object.keys(a.style)) {
+    if (k === 'boxShadow' && !isVisibleShadowChange(a.style[k]!, b.style[k] ?? 'none')) continue;
     if (a.style[k] !== b.style[k]) {
       out.push({ kind: 'style', where, detail: `${k}: ${a.style[k]} → ${b.style[k]}` });
     }
@@ -81,7 +109,21 @@ export function diffSnapshots(a: SnapshotNode, b: SnapshotNode): NonChromaticDif
   return out;
 }
 
-/** Los atributos `aria-*` ayudan a lectores de pantalla, pero no se ven: no son señal. */
-export function isAriaOnlyDiff(d: NonChromaticDiff): boolean {
-  return d.kind !== 'text' && d.detail.startsWith('atributo aria-');
+/** Atributos que no cambian nada a la vista en reposo. */
+const INVISIBLE_ATTRS = new Set([
+  'title',
+  'role',
+  'alt',
+  'name',
+  'for',
+  'href',
+  'required',
+  'readonly',
+]);
+
+/** `aria-*` y demás atributos invisibles ayudan a lectores de pantalla, pero no son señal visual. */
+export function isInvisibleDiff(d: NonChromaticDiff): boolean {
+  if (d.kind !== 'attribute') return false;
+  const name = /^atributo ([^:]+):/.exec(d.detail)?.[1] ?? '';
+  return name.startsWith('aria-') || INVISIBLE_ATTRS.has(name);
 }

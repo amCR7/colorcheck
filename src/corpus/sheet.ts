@@ -28,8 +28,8 @@ ${it.images
   )
   .join('')}
 <fieldset><legend>¿Se distinguen A y B sin depender solo del color?</legend>
-<label><input type="radio" name="v${i}" value="PASA"> PASA: hay otra señal o se distinguen con daltonismo</label><br>
-<label><input type="radio" name="v${i}" value="FALLA"> FALLA: solo color y no se distinguen</label><br>
+<label><input type="radio" name="v${i}" value="PASA"> PASA: cambia algo más que el color, O los colores se distinguen en las tres simulaciones</label><br>
+<label><input type="radio" name="v${i}" value="FALLA"> FALLA: solo cambia el color Y además en alguna simulación NO se distinguen (las dos cosas)</label><br>
 <label><input type="radio" name="v${i}" value="DUDOSO"> DUDOSO</label></fieldset>
 <p>Señales no cromáticas: ${CUES.map((c) => `<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join(' ')}</p>
 <textarea rows="2" placeholder="Notas"></textarea>
@@ -46,6 +46,7 @@ body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16
 img{max-width:100%;border:1px solid #d0d7de}textarea{width:100%}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d0d7de;padding:8px 0;z-index:1}
 </style></head><body>
+<p>Referencia para una persona con visión normal. Si eres daltónico, no uses esta hoja para juzgar colores.</p>
 <header><b>${esc(labels.system)}</b> · <span id="progress"></span>
 · Revisor: <input id="reviewer" size="12"> <button id="download">Descargar etiquetas</button></header>
 ${cards}

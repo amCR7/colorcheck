@@ -25,6 +25,8 @@ export interface CapturerOptions {
   minIntervalMs?: number;
   /** Texto que se añade al User-Agent. */
   userAgentSuffix?: string;
+  /** Perturbación para calibración (p. ej. otro fondo de página). */
+  extraCss?: string;
 }
 
 export class Capturer {
@@ -33,6 +35,7 @@ export class Capturer {
   private readonly timeoutMs: number;
   private readonly dpr: number;
   private minIntervalMs = 0;
+  private extraCss = '';
   private lastLoad = 0;
 
   private constructor(browser: Browser, context: BrowserContext, timeoutMs: number, dpr: number) {
@@ -77,6 +80,7 @@ export class Capturer {
       opts.deviceScaleFactor ?? 1,
     );
     capturer.minIntervalMs = opts.minIntervalMs ?? 0;
+    capturer.extraCss = opts.extraCss ?? '';
     return capturer;
   }
 
@@ -101,7 +105,7 @@ export class Capturer {
     if (state.noPreview)
       throw new ColorcheckError(`Storybook no encontró la historia "${storyId}".`);
 
-    await page.addStyleTag({ content: FREEZE_CSS });
+    await page.addStyleTag({ content: FREEZE_CSS + this.extraCss });
     await page.evaluate(FONTS_READY_EXPR);
     const target = page.locator(root).first();
     try {

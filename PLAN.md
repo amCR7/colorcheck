@@ -1,6 +1,6 @@
 # PLAN: colorcheck
 
-Estado: plan aprobado con cambios (2026-12-14). Fases 1 y 2 completadas; 3, 4a y 5 funcionales con criterios pendientes (ver abajo). 4b completada; 4c con herramientas listas, pendiente de etiquetado. Pendiente: 6 (Action).
+Estado: plan aprobado con cambios (2026-12-14). Fases 1, 2, 3, 4a y 5 completadas. 4b completada; 4c con herramientas listas, pendiente de etiquetado. Pendiente: 6 (Action).
 Marcar fases completadas y registrar decisiones en la sección "Registro de decisiones".
 
 ## 1. Arquitectura
@@ -88,13 +88,11 @@ Cada fase termina con tests en verde, resumen, desviaciones y commit propuesto. 
 - Aceptación: `pnpm test`; `pnpm colorcheck tokens --tokens fixtures/tokens/ok.json --config …` sale con 0; con `bad.json` sale ≠ 0 e indica tipo afectado; alias roto o token inexistente da error claro.
 - Desviación prevista: adelanto un esqueleto de CLI para verificar por comando.
 
-### Fase 3: captura, fixtures y Docker [FUNCIONAL, con pendientes]
-- **Pendiente: pasada de humo contra Storybook 7.x. Los estados `:hover`/`:focus` se implementan en 4b.**
+### Fase 3: captura, fixtures y Docker [COMPLETADA]
 - Entregables: lectura de `index.json`, render con `args` por URL, captura del elemento raíz, snapshot DOM, estados `:hover`/`:focus`, Storybook de fixtures, Dockerfile.
 - Aceptación: `pnpm test:integration` corre en Docker y pasa; `pnpm check:playwright-version`; dos capturas seguidas dan píxeles idénticos; Storybook caído o historia inexistente da error claro.
 
-### Fase 4a: veredicto por par de estados + calibración con fixtures [FUNCIONAL, con pendientes]
-- **Pendiente (sección 5): 40 pares (hay 16), perturbaciones de viewport/fondo/orden (solo DPR 2) y leave-one-out.**
+### Fase 4a: veredicto por par de estados + calibración con fixtures [COMPLETADA]
 - Entregables: diff no cromático, máscara, estadístico, veredicto de tres zonas, `pnpm calibrate`, `docs/calibration.md`.
 - Aceptación: `pnpm test:integration` da el veredicto esperado en todos los fixtures; cero falsos positivos; `pnpm calibrate` regenera el documento sin cambios entre ejecuciones.
 
@@ -114,8 +112,7 @@ Cada fase termina con tests en verde, resumen, desviaciones y commit propuesto. 
 - Entregables: `corpus/*.config.ts`, formato de etiquetas, scripts de revisión, informe de precisión y recall, `docs/corpus-review.md`.
 - Aceptación: `pnpm corpus:run` genera informe por sistema; `pnpm label:validate` valida los archivos de etiquetas; `pnpm corpus:metrics` calcula precisión, recall estimado e intervalos; todo reproducible con la misma semilla.
 
-### Fase 5: informes y CLI [FUNCIONAL, con pendientes]
-- **Pendiente: esquema para validar `report.json` y tests de snapshot de los informes.**
+### Fase 5: informes y CLI [COMPLETADA]
 - Entregables: `report.json`, `report.html`, `summary.md`, consola, `colorcheck run`, modo fail/warn.
 - Aceptación: JSON valida contra esquema y lleva `schemaVersion`; `grep -E 'https?://' report.html` sin recursos externos; tests de snapshot; exit code 1 en fail y 0 en warn.
 
@@ -257,3 +254,7 @@ Ninguna bloqueante. Supuesto a confirmar: el usuario es quien revisa y etiqueta 
 - 2026-12-14 (fase 4c): excluidos componentes cuyas historias ignoran `args` (ver `docs/corpus-review.md`). Ningún umbral ni regla se ha cambiado mirando Fluent.
 - 2026-12-14 (fase 4c): en Primer, TextInput, Textarea y Select con validación error/success pasan solo por `aria-invalid`. Pendiente de decisión (¿NO CONCLUYENTE en lugar de PASA?).
 - 2026-12-14: **cambio de regla aprobado por el usuario**: una diferencia solo en `aria-*` ya no da PASA; no es visual. Se evalúan los píxeles (FALLA / PASA / NO CONCLUYENTE) y el informe lo avisa. Sustituye las entradas anteriores sobre `aria-*` (fixture `AriaOnly` pasa a FALLA). `CLAUDE.md` actualizado. Motivado por Primer, no por Fluent.
+- 2026-12-14: `box-shadow` solo es señal en pares de estados si cambia la extensión ≥ 1px o el desplazamiento ≥ 2px (falso PASA en Primer `Button` default vs primary). La comparación de contexto no cambia. Fixtures `SoftShadow` y `RingShadow`.
+- 2026-12-14: por confirmar con revisión válida si ΔE00 sobrestima la diferencia en elementos pequeños (contorno fino, texto pequeño; p. ej. Primer `Label` attention vs accent). Umbrales sin cambios.
+- 2026-12-14: cerrados los pendientes: humo contra Storybook 7.6 (index v4; 52 pares con el veredicto esperado, ejecución manual en carpeta aislada), 43 pares de estados etiquetados de antemano, perturbaciones (DPR 2, viewport, fondo, orden) y leave-one-out, esquema `docs/report.schema.json` y tests de snapshot. La variación de S fue 0,00: los fixtures de color plano apenas estresan las perturbaciones.
+- 2026-12-14: tampoco son señal `title`, `role`, `alt`, `href`, `name`, `for`, `required`, `readonly`, ni bordes, outlines o líneas totalmente transparentes (no se ven en reposo).

@@ -107,6 +107,24 @@
       "story": "fixtures-opacityicon--default",
       "prop": "error",
       "values": [false, true]
+    },
+    {
+      "name": "SoftShadow",
+      "story": "fixtures-shadow--default",
+      "prop": "error",
+      "values": [false, true],
+      "args": {
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "RingShadow",
+      "story": "fixtures-shadow--default",
+      "prop": "error",
+      "values": [false, true],
+      "args": {
+        "kind": "ring"
+      }
     }
   ],
   "context": [
@@ -190,6 +208,445 @@
       },
       "target": "p, a",
       "context": "p"
+    }
+  ],
+  "pairs": [
+    {
+      "name": "M text rojo/verde",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "green",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M dot rojo/verde",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "green",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M underline rojo/verde",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "underline",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "underline",
+          "color": "green",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M fill rojo/verde Bootstrap",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "bsRed",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "bsGreen",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M border rojo/verde Bootstrap",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "bsRed",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "bsGreen",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M border marino/amarillo",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "navy",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "yellow",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M fill negro/gris claro",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "black",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "lightGray",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M text negro/rojo oscuro",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "black",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "darkRed",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M fill rojo oscuro/menta",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "darkRed",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "mint",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M border rojo oscuro/menta",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "darkRed",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "mint",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M dot rojo oscuro/menta",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "darkRed",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "mint",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M fill rojo/verde + bold",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "green",
+          "cue": "bold"
+        }
+      }
+    },
+    {
+      "name": "M border rojo/verde + dashed",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "green",
+          "cue": "dashed"
+        }
+      }
+    },
+    {
+      "name": "M fill rojo/verde + underline",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "green",
+          "cue": "underline"
+        }
+      }
+    },
+    {
+      "name": "M border rojo/verde + icon",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "green",
+          "cue": "icon"
+        }
+      }
+    },
+    {
+      "name": "M text rojo/verde + icon",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "green",
+          "cue": "icon"
+        }
+      }
+    },
+    {
+      "name": "M dot rojo/verde + bold",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "green",
+          "cue": "bold"
+        }
+      }
+    },
+    {
+      "name": "M fill rojo/verde + outline",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "green",
+          "cue": "outline"
+        }
+      }
+    },
+    {
+      "name": "M dot rojo/verde + underline",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "dot",
+          "color": "green",
+          "cue": "underline"
+        }
+      }
+    },
+    {
+      "name": "M text rojo/verde + underline",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "red",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "text",
+          "color": "green",
+          "cue": "underline"
+        }
+      }
+    },
+    {
+      "name": "M fill verdes casi iguales",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "greenA",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "greenB",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M border verdes casi iguales",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "greenA",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "border",
+          "color": "greenB",
+          "cue": "none"
+        }
+      }
+    },
+    {
+      "name": "M fill grises casi iguales",
+      "a": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "grayA",
+          "cue": "none"
+        }
+      },
+      "b": {
+        "story": "fixtures-matrix--default",
+        "args": {
+          "shape": "fill",
+          "color": "grayB",
+          "cue": "none"
+        }
+      }
     }
   ]
 }

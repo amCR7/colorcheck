@@ -116,5 +116,105 @@
   "OpacityIcon · error: false vs true": {
     "verdict": "PASA",
     "why": "Aparece un icono por opacidad."
+  },
+  "SoftShadow · error: false vs true": {
+    "verdict": "FALLA",
+    "why": "Rojo vs verde; la sombra apenas cambia."
+  },
+  "RingShadow · error: false vs true": {
+    "verdict": "PASA",
+    "why": "Aparece un anillo de 3px."
+  },
+  "M text rojo/verde": {
+    "why": "Confusión rojo/verde clásica con la misma luminancia aproximada.",
+    "verdict": "FALLA"
+  },
+  "M dot rojo/verde": {
+    "why": "Confusión rojo/verde clásica con la misma luminancia aproximada.",
+    "verdict": "FALLA"
+  },
+  "M underline rojo/verde": {
+    "why": "Confusión rojo/verde clásica con la misma luminancia aproximada.",
+    "verdict": "FALLA"
+  },
+  "M fill rojo/verde Bootstrap": {
+    "why": "Rojo/verde de Bootstrap: nunca PASA.",
+    "acceptable": ["FALLA", "NO_CONCLUYENTE"]
+  },
+  "M border rojo/verde Bootstrap": {
+    "why": "Rojo/verde de Bootstrap: nunca PASA.",
+    "acceptable": ["FALLA", "NO_CONCLUYENTE"]
+  },
+  "M border marino/amarillo": {
+    "why": "Luminancia y tono muy distintos.",
+    "verdict": "PASA"
+  },
+  "M fill negro/gris claro": {
+    "why": "Diferencia máxima de luminancia.",
+    "verdict": "PASA"
+  },
+  "M text negro/rojo oscuro": {
+    "why": "Dos tonos oscuros: sin criterio claro.",
+    "uncertain": true
+  },
+  "M fill rojo oscuro/menta": {
+    "why": "Luminancia muy distinta.",
+    "verdict": "PASA"
+  },
+  "M border rojo oscuro/menta": {
+    "why": "Luminancia muy distinta.",
+    "verdict": "PASA"
+  },
+  "M dot rojo oscuro/menta": {
+    "why": "Luminancia muy distinta.",
+    "verdict": "PASA"
+  },
+  "M fill rojo/verde + bold": {
+    "why": "Señal adicional: bold.",
+    "verdict": "PASA"
+  },
+  "M border rojo/verde + dashed": {
+    "why": "Señal adicional: dashed.",
+    "verdict": "PASA"
+  },
+  "M fill rojo/verde + underline": {
+    "why": "Señal adicional: underline.",
+    "verdict": "PASA"
+  },
+  "M border rojo/verde + icon": {
+    "why": "Señal adicional: icon.",
+    "verdict": "PASA"
+  },
+  "M text rojo/verde + icon": {
+    "why": "Señal adicional: icon.",
+    "verdict": "PASA"
+  },
+  "M dot rojo/verde + bold": {
+    "why": "Señal adicional: bold.",
+    "verdict": "PASA"
+  },
+  "M fill rojo/verde + outline": {
+    "why": "Señal adicional: outline.",
+    "verdict": "PASA"
+  },
+  "M dot rojo/verde + underline": {
+    "why": "Señal adicional: underline.",
+    "verdict": "PASA"
+  },
+  "M text rojo/verde + underline": {
+    "why": "Señal adicional: underline.",
+    "verdict": "PASA"
+  },
+  "M fill verdes casi iguales": {
+    "why": "Diferencia dudosa incluso con visión normal.",
+    "verdict": "NO_CONCLUYENTE"
+  },
+  "M border verdes casi iguales": {
+    "why": "Diferencia dudosa incluso con visión normal.",
+    "verdict": "NO_CONCLUYENTE"
+  },
+  "M fill grises casi iguales": {
+    "why": "Diferencia dudosa incluso con visión normal.",
+    "verdict": "NO_CONCLUYENTE"
   }
 }

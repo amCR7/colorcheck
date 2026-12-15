@@ -36,7 +36,8 @@ Opciones: `--out <dir>` (por defecto `colorcheck-report/`), `--mode fail|warn`.
 Códigos de salida: `0` sin fallos (o modo `warn`), `1` hay FALLA, `2` error de uso, config o Storybook.
 Con `--network=host` (ya incluido en `pnpm docker:run`) el contenedor alcanza `localhost`.
 
-Salida: `report.html` (autocontenido), `report.json` (`schemaVersion: 1`), `summary.md` (para PR).
+Salida: `report.html` (autocontenido), `report.json` (`schemaVersion: 1`, esquema en `docs/report.schema.json`),
+`summary.md` (para PR).
 
 ## Configuración
 
@@ -102,7 +103,7 @@ Para enlaces dentro de un párrafo y casos similares, en la configuración:
 
 Ver `docs/g183.md`.
 
-Limitaciones conocidas: una diferencia en `aria-*` no cuenta como señal (no es visual);
+Limitaciones conocidas: una diferencia en `aria-*`, `title`, `role`, `alt`, `href`, `name`, `for`, `required` o `readonly`, y los bordes transparentes, no cuentan como señal (no se ven);
 Machado a severidad 1.0 es poco fiable en tritanopía; `:hover`/`:focus` solo se comprueban en `context`, no en los pares de estados.
 
 ## Corpus público
