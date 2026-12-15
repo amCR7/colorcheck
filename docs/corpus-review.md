@@ -16,13 +16,19 @@ pnpm corpus:metrics          # tabla en consola y corpus/metrics.md
 La hoja es **ciega**: no muestra el veredicto ni las métricas. El avance se guarda en el navegador.
 El archivo de etiquetas sí contiene el veredicto de la herramienta: no lo abras antes de revisar.
 
-## Qué marcar
+## Qué responder
 
-- **PASA**: hay una señal visual que no es el color (texto, icono, forma, borde, peso, posición) o
-  A y B se distinguen claramente bajo las tres simulaciones.
-- **FALLA**: solo cambia el color y bajo alguna simulación no los distinguirías.
-- **DUDOSO**: no lo tienes claro. No cuenta y alimenta la validación con usuarios daltónicos
-  (`corpus/validation/schema.json`).
+Cada tarjeta tiene dos preguntas (el veredicto sale de ellas; no se elige a mano). Hace falta visión
+normal del color.
+
+1. **Mirando solo la fila «original», ¿cambia algo además del color?** (texto, icono, forma, borde,
+   subrayado, peso, posición). Sí → PASA y se acaba. Dudo → DUDOSO.
+2. **Solo si solo cambia el color:** en las tres filas simuladas, ¿en alguna A y B se ven iguales o
+   casi iguales? Sí → FALLA. No → PASA. Dudo → DUDOSO.
+
+DUDOSO no cuenta en las métricas y alimenta la validación con usuarios daltónicos
+(`corpus/validation/schema.json`). Cada etiqueta guarda las dos respuestas (`answers`), de modo que
+se pueden analizar por separado la detección de señales y la distinguibilidad.
 
 `aria-*` no es una señal visual: júzgalo por lo que se ve.
 

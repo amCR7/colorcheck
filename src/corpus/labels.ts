@@ -34,6 +34,13 @@ export const labelsSchema = z.object({
           humanVerdict: z.enum(HUMAN_VERDICTS),
           nonChromaticCues: z.array(z.string()),
           notes: z.string(),
+          /** Respuestas a las dos preguntas de la hoja (de ellas sale `humanVerdict`). */
+          answers: z
+            .object({
+              otherChange: z.enum(['si', 'no', 'dudoso']),
+              sameInSimulation: z.enum(['si', 'no', 'dudoso']).nullable(),
+            })
+            .optional(),
         })
         .nullable(),
     }),
