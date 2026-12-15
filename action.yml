@@ -1,0 +1,76 @@
+name: colorcheck
+description: >-
+  Detecta información transmitida solo por color (WCAG 1.4.1) en un Storybook o en design tokens
+  y comenta el resumen en la pull request.
+branding:
+  icon: eye
+  color: blue
+
+inputs:
+  storybook-url:
+    description: URL del Storybook (7+) ya levantado, accesible desde el runner. Vacío si se usan tokens.
+    required: false
+    default: ''
+  tokens:
+    description: Ruta (relativa al workspace) del fichero de design tokens. Vacío si se usa Storybook.
+    required: false
+    default: ''
+  config:
+    description: Ruta (relativa al workspace) de colorcheck.config.(ts|json).
+    required: true
+  mode:
+    description: '`fail` (el job falla si hay FALLA) o `warn`. Vacío = el de la config.'
+    required: false
+    default: ''
+  out-dir:
+    description: Carpeta de salida (relativa al workspace) para report.html, report.json y summary.md.
+    required: false
+    default: colorcheck-report
+  comment:
+    description: Comentar el resumen en la PR (comentario único que se actualiza).
+    required: false
+    default: 'true'
+  github-token:
+    description: 'Token con permiso pull-requests: write para comentar.'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  exit-code:
+    description: Código de salida de colorcheck (0 sin fallos, 1 hay FALLA, 2 error).
+    value: ${{ steps.run.outputs.exit-code }}
+  report-dir:
+    description: Carpeta con el informe.
+    value: ${{ steps.run.outputs.report-dir }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        INPUT_STORYBOOK_URL: ${{ inputs.storybook-url }}
+        INPUT_TOKENS: ${{ inputs.tokens }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ACTION_PATH/action/run.sh"
+
+    - id: comment
+      if: ${{ always() && inputs.comment == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ACTION_PATH/action/comment.sh"
+
+    - id: result
+      if: ${{ always() }}
+      shell: bash
+      env:
+        EXIT_CODE: ${{ steps.run.outputs.exit-code }}
+      run: |
+        # El job falla según el código de colorcheck, también si el comentario fue lo último en ejecutarse.
+        exit "${EXIT_CODE:-2}"

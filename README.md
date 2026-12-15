@@ -110,6 +110,10 @@ Machado a severidad 1.0 es poco fiable en tritanopía; `:hover`/`:focus` solo se
 
 Para medir precisión y recall contra Carbon, Primer y Fluent UI: `docs/corpus-review.md`.
 
+## GitHub Action
+
+Ejecuta la CLI en cada PR y comenta el resumen en un comentario único que se actualiza. Ver `docs/github-action.md`.
+
 ## Desarrollo
 
 Ver la sección «Comandos» de `CLAUDE.md` y el plan en `PLAN.md`.

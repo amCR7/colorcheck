@@ -1,0 +1,36 @@
+# Prueba de la acción sobre los fixtures del propio repo (modo warn: los fixtures contienen fallos a propósito).
+name: colorcheck (fixtures)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  colorcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm fixtures:build
+      - name: Servir el Storybook de fixtures
+        run: |
+          python3 -m http.server 6006 --directory fixtures/storybook-static >/dev/null 2>&1 &
+          sleep 2
+          curl --fail --silent http://localhost:6006/index.json >/dev/null
+      - uses: ./
+        with:
+          storybook-url: http://localhost:6006
+          config: fixtures/storybook/colorcheck.config.json
+          mode: warn
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: colorcheck-report
+          path: colorcheck-report
